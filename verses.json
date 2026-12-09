@@ -1,0 +1,1928 @@
+[
+  {
+    "title": "The river and the drum",
+    "meaning": "Water from Śiva’s matted hair washes the place where he dances. A serpent hangs at his neck. His little drum sounds as he dances the fierce tāṇḍava. May Śiva grant us auspiciousness.",
+    "padas": [
+      {
+        "iast": "jaṭāṭavīgalajjalapravāhapāvitasthale",
+        "sense": "On ground made holy by the water that streams down through the forest of his matted hair …",
+        "glosses": [
+          {
+            "form": "jaṭāṭavīgalajjalapravāhapāvitasthale",
+            "gloss": "The whole pāda tells us where Śiva dances. The ending -e places the dance “on” that ground. At the start, jaṭā + aṭavī gives jaṭāṭavī with one long ā at the join.",
+            "parts": "jaṭā (matted hair) + aṭavī (forest) + galat (falling) + jala (water) + pravāha (stream) + pāvita (purified) + sthala (place)"
+          }
+        ]
+      },
+      {
+        "iast": "gale’valambya lambitāṃ bhujaṅgatuṅgamālikām",
+        "sense": "Having draped a great garland of serpents around his neck and let it hang down …",
+        "glosses": [
+          {
+            "form": "gale’valambya",
+            "gloss": "Having draped the garland around his neck. The apostrophe (avagraha) marks the initial a of avalambya that drops away after e. Go straight from e to v.",
+            "parts": "gale (around his neck) + avalambya (having draped)"
+          },
+          {
+            "form": "lambitāṃ",
+            "gloss": "Hanging down. This feminine form describes the garland and lets us picture its length."
+          },
+          {
+            "form": "bhujaṅgatuṅgamālikām",
+            "gloss": "The serpent garland is what Śiva has draped around his neck. His main action comes in pāda d.",
+            "parts": "bhujaṅga (serpent) + tuṅga (lofty) + mālikā (garland)"
+          }
+        ]
+      },
+      {
+        "iast": "ḍamaḍḍamaḍḍamaḍḍamanninādavaḍḍamarvayaṃ",
+        "sense": "This dancer’s little hand drum rings out “ḍamat, ḍamat, ḍamat, ḍamat.”",
+        "glosses": [
+          {
+            "form": "ḍamaḍḍamaḍḍamaḍḍaman",
+            "gloss": "Four strokes of the drum, each voiced as ḍamat in isolation. Their endings change as the sounds run into one another."
+          },
+          {
+            "form": "nināda",
+            "gloss": "The ringing or resounding noise. It names the sound the first part of the pāda has just imitated."
+          },
+          {
+            "form": "vaḍḍamarvayaṃ",
+            "gloss": "Read vat with nināda, “having that sound.” The drum is the ḍamaru. Ayam, “this one,” points to the dancer who acts in the next pāda.",
+            "parts": "vat (possessing) + ḍamaru (small drum) + ayam (this one, Śiva)"
+          }
+        ]
+      },
+      {
+        "iast": "cakāra caṇḍatāṇḍavaṃ tanotu naḥ śivaḥ śivam",
+        "sense": "Śiva danced the fierce tāṇḍava. May he grant us auspiciousness.",
+        "ending": "tanotu naḥ śivaḥ śivam",
+        "glosses": [
+          {
+            "form": "cakāra",
+            "gloss": "He performed or made. This is the past-tense verb for the dancer introduced in pāda c."
+          },
+          {
+            "form": "caṇḍatāṇḍavaṃ",
+            "gloss": "The fierce dance that he performed.",
+            "parts": "caṇḍa (fierce) + tāṇḍava (Śiva’s dance)"
+          },
+          {
+            "form": "tanotu",
+            "gloss": "May he extend or bestow. The singer turns from describing the dance to asking a blessing."
+          },
+          {
+            "form": "naḥ",
+            "gloss": "To us. The prayer includes the people reciting or hearing it."
+          },
+          {
+            "form": "śivaḥ",
+            "gloss": "Śiva, the one who grants the blessing."
+          },
+          {
+            "form": "śivam",
+            "gloss": "Auspiciousness or well-being, the blessing itself. The poet echoes the god’s name in the gift being asked of him."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "a",
+        "title": "Reading",
+        "body": "The 17-stanza Wikisource text marks the join in jaṭā’ṭavī, “a forest of matted locks,” with an avagraha. The 16-stanza Wikisource text and this reader write jaṭāṭavī. Both spellings give the same sound.",
+        "sources": [
+          "base",
+          "parallel",
+          "sandhi"
+        ]
+      },
+      {
+        "pada": "b",
+        "title": "Two interpretations",
+        "body": "Where does the water fall? One reading sees consecrated ground beneath the dance. Sarasvati Mohan’s account takes the phrase with gale, the neck washed by water from the locks. Both connect the river with the serpent-garlanded dancer.",
+        "sources": [
+          "scriptle",
+          "mohan"
+        ]
+      },
+      {
+        "pada": "c",
+        "title": "Pronunciation",
+        "body": "Put the tongue tip back for ḍ. Linger on the doubled closure in ḍḍ, then release into the next vowel. The successive drum strokes lead directly into the dance in pāda d.",
+        "sources": [
+          "sounds"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The crescent in his hair",
+    "meaning": "The Gaṅgā wheels in the hollow of Śiva’s locks. Her waves curl like vines across his head while fire crackles on his brow. Moment after moment I delight in him who wears the young moon.",
+    "padas": [
+      {
+        "iast": "jaṭākaṭāhasambhramabhramannilimpanirjharī",
+        "sense": "The heavenly river spins in a whirlpool in the bowl of Śiva’s matted hair.",
+        "glosses": [
+          {
+            "form": "jaṭākaṭāha",
+            "gloss": "His piled locks form a bowl in which the river can turn.",
+            "parts": "jaṭā (matted hair) + kaṭāha (bowl or hollow)"
+          },
+          {
+            "form": "sambhramabhraman",
+            "gloss": "Sambhrama suggests tumult or a rush of motion. Bhraman gives the whirling movement of the stream."
+          },
+          {
+            "form": "nilimpanirjharī",
+            "gloss": "The cascade (nirjharī) of the heavenly beings (nilimpa) is the Gaṅgā. Its waves carry the image into pāda b."
+          }
+        ]
+      },
+      {
+        "iast": "vilolavīcivallarīvirājamānamūrdhani",
+        "sense": "His head shines with the river’s tossing waves, which curl like tendrils of a vine.",
+        "glosses": [
+          {
+            "form": "vilolavīcivallarīvirājamānamūrdhani",
+            "gloss": "The waves themselves form the vine. Mūrdhani brings the whole image back to the head of the one in whom the singer delights in pāda d.",
+            "parts": "vilola (swaying) + vīci (wave) + vallarī (vine) + virājamāna (resplendent) + mūrdhan (head)"
+          }
+        ]
+      },
+      {
+        "iast": "dhagaddhagaddhagajjvalallalāṭapaṭṭapāvake",
+        "sense": "On the broad expanse of his forehead a fire flares, crackling “dhagat, dhagat, dhagat.”",
+        "glosses": [
+          {
+            "form": "dhagaddhagaddhagaj",
+            "gloss": "Three bursts of sound imitate the fire. Hear how each stroke joins the sound that follows."
+          },
+          {
+            "form": "jvalal",
+            "gloss": "Blazing. The final consonant of jvalat takes the sound of the following l."
+          },
+          {
+            "form": "lalāṭapaṭṭa",
+            "gloss": "The flat expanse of his brow is where the fire burns.",
+            "parts": "lalāṭa (forehead) + paṭṭa (broad surface)"
+          },
+          {
+            "form": "pāvake",
+            "gloss": "In the fire, or, in this description of Śiva, “whose fire” blazes there."
+          }
+        ]
+      },
+      {
+        "iast": "kiśoracandraśekhare ratiḥ pratikṣaṇaṃ mama",
+        "sense": "At every moment, my delight is in the one who wears the young crescent moon as his crest.",
+        "ending": "ratiḥ pratikṣaṇaṃ mama",
+        "glosses": [
+          {
+            "form": "kiśoracandraśekhare",
+            "gloss": "The young moon sits at the crown of his head. The ending -e marks the one in whom the singer delights.",
+            "parts": "kiśora (young) + candra (moon) + śekhara (crest)"
+          },
+          {
+            "form": "ratiḥ",
+            "gloss": "Delight, love or devotion. It is the subject of the phrase."
+          },
+          {
+            "form": "pratikṣaṇaṃ",
+            "gloss": "At each (prati) moment (kṣaṇa)."
+          },
+          {
+            "form": "mama",
+            "gloss": "Of me, hence “my delight.” Both a vowels in mama are short. The second ma counts as heavy because it closes this pāda."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "b",
+        "title": "Spelling",
+        "body": "The 17-stanza Wikisource text prints mūrddhani, with a doubled consonant. This edition uses mūrdhani, “on the head,” as in the 16-stanza Wikisource text. The r after ū is a consonant. The vowel ṛ occurs in words such as mṛdaṅga.",
+        "sources": [
+          "base",
+          "parallel"
+        ]
+      },
+      {
+        "pada": "c",
+        "title": "Pronunciation",
+        "body": "Dh is one voiced, aspirated dental stop. In dhagaddhagad the closing d meets the next dh. Keep that contact so the repeated sounds imitate the crackle of fire.",
+        "sources": [
+          "sounds"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The compassionate glance",
+    "meaning": "Śiva rejoices in the play of Pārvatī, the mountain king’s daughter. His compassionate sidelong glance checks calamity. May my mind find delight in that sky-clad reality.",
+    "padas": [
+      {
+        "iast": "dharādharendranandinīvilāsabandhubandhura",
+        "sense": "Pārvatī, daughter of the mountain king, plays with Śiva. The loveliness of their play …",
+        "glosses": [
+          {
+            "form": "dharādharendranandinī",
+            "gloss": "The daughter of the lord of mountains is Pārvatī.",
+            "parts": "dharādhara (mountain) + indra (lord) + nandinī (daughter)"
+          },
+          {
+            "form": "vilāsabandhubandhura",
+            "gloss": "Vilāsa is playful sport, bandhu a companion, and bandhura means charming. The image of Śiva as her companion continues into pāda b."
+          }
+        ]
+      },
+      {
+        "iast": "sphuraddigantasantatipramodamānamānase",
+        "sense": "… lights up the whole sweep of the horizons, and Śiva’s heart rejoices.",
+        "glosses": [
+          {
+            "form": "sphuraddigantasantati",
+            "gloss": "Sphurat means flashing or shining. Diganta is the horizon, the limit of a direction. Santati extends the image in an unbroken sweep."
+          },
+          {
+            "form": "pramodamānamānase",
+            "gloss": "His is the rejoicing heart. The delight and the play in pāda a belong together.",
+            "parts": "pramodamāna (rejoicing) + mānasa (mind or heart)"
+          }
+        ]
+      },
+      {
+        "iast": "kṛpākaṭākṣadhoraṇīniruddhadurdharāpadi",
+        "sense": "A succession of his compassionate sidelong glances holds back calamities that would be hard to bear.",
+        "glosses": [
+          {
+            "form": "kṛpākaṭākṣadhoraṇīniruddhadurdharāpadi",
+            "gloss": "A glance does the work here. Niruddha describes what happens to calamity when Śiva looks upon it with mercy.",
+            "parts": "kṛpā (mercy) + kaṭākṣa (glance) + dhoraṇī (succession) + niruddha (held back) + durdhara (hard to withstand) + āpad (calamity)"
+          }
+        ]
+      },
+      {
+        "iast": "kvaciddigambare mano vinodametu vastuni",
+        "sense": "May my mind one day find delight in that reality, Śiva, who wears the directions as his garment.",
+        "ending": "mano vinodametu vastuni",
+        "glosses": [
+          {
+            "form": "kvacid",
+            "gloss": "At some time or somewhere. Here the speaker longs for the moment of delight."
+          },
+          {
+            "form": "digambare",
+            "gloss": "The sky-clad one. The very quarters of space are his garment.",
+            "parts": "diś (direction, quarter of the sky) + ambara (garment)"
+          },
+          {
+            "form": "mano",
+            "gloss": "Mind, from manas. It is the subject of the wish."
+          },
+          {
+            "form": "vinodametu",
+            "gloss": "Vinodam is delight. Etu means “may it come to.” Together they ask that the mind come to delight."
+          },
+          {
+            "form": "vastuni",
+            "gloss": "In that being or reality. The ending places the mind’s delight in Śiva."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "b",
+        "title": "Two interpretations",
+        "body": "What fills the whole horizon? In this reading, the play of Śiva and Pārvatī lights up every direction, and Śiva rejoices. TATTVAM takes the image with Śiva’s mind. His delight itself reaches to the edges of the universe.",
+        "sources": [
+          "base",
+          "tattvam"
+        ]
+      },
+      {
+        "pada": "d",
+        "title": "Alternate reading",
+        "body": "The recitation text has digambare, “in the sky-clad one.” The reading cidambare makes a second image possible, “in the space of consciousness.” Shaivam prints both readings. This changes the object of the singer’s delight.",
+        "sources": [
+          "shaivam"
+        ],
+        "alternate": [
+          "kvaciccidambare mano vinodametu vastuni"
+        ]
+      },
+      {
+        "pada": "c",
+        "title": "Pronunciation",
+        "body": "In kaṭākṣa, hold ā, then join k and ṣ without inserting a vowel. The retroflex ṣ is made farther back than the dental s.",
+        "sources": [
+          "sounds"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Jewels on the serpent’s hood",
+    "meaning": "A jewel flashes on the hood of the tawny serpent in Śiva’s hair. Its light paints the quarters of the sky like saffron on a bride’s face. He wears an elephant’s hide. May my mind delight in the bearer of all beings.",
+    "padas": [
+      {
+        "iast": "jaṭābhujaṅgapiṅgalasphuratphaṇāmaṇiprabhā",
+        "sense": "In his tangled hair, a jewel flashes on a serpent’s tawny hood. Its light …",
+        "glosses": [
+          {
+            "form": "jaṭābhujaṅgapiṅgalasphurat",
+            "gloss": "Jaṭā locates the serpent (bhujaṅga) in his locks. Piṅgala gives a tawny colour and sphurat a flash or quiver."
+          },
+          {
+            "form": "phaṇāmaṇi",
+            "gloss": "The jewel rests on the spread hood of the serpent.",
+            "parts": "phaṇā (a serpent’s hood) + maṇi (jewel)"
+          },
+          {
+            "form": "prabhā",
+            "gloss": "Radiance. Follow its light into pāda b to see what it colours."
+          }
+        ]
+      },
+      {
+        "iast": "kadambakuṅkumadravapraliptadigvadhūmukhe",
+        "sense": "… spreads like liquid saffron across the faces of the brides who are the quarters of the sky.",
+        "glosses": [
+          {
+            "form": "kadambakuṅkumadravapraliptadigvadhūmukhe",
+            "gloss": "The gathered rays of the jewel become saffron paint. The directions are imagined as brides whose faces it colours.",
+            "parts": "kadamba (mass or cluster) + kuṅkuma (saffron) + drava (liquid) + pralipta (smeared) + diś (direction) + vadhū (bride) + mukha (face)"
+          }
+        ]
+      },
+      {
+        "iast": "madāndhasindhurāsuratvaguttarīyamedure",
+        "sense": "He is richly clad in the hide of an elephant demon blinded by its own frenzy.",
+        "glosses": [
+          {
+            "form": "madāndhasindhurāsura",
+            "gloss": "Mada is an elephant’s rut or intoxication, and andha means blind. Sindhura is an elephant, here an asura or demon."
+          },
+          {
+            "form": "tvaguttarīya",
+            "gloss": "The skin becomes a mantle draped over his shoulders.",
+            "parts": "tvac (skin or hide) + uttarīya (upper garment)"
+          },
+          {
+            "form": "medure",
+            "gloss": "Richly covered or enveloped. It describes Śiva wearing the mantle."
+          }
+        ]
+      },
+      {
+        "iast": "mano vinodamadbhutaṃ bibhartu bhūtabhartari",
+        "sense": "May my mind take wondrous delight in him who sustains all beings.",
+        "ending": "bibhartu bhūtabhartari",
+        "glosses": [
+          {
+            "form": "mano",
+            "gloss": "My mind, the subject making the wish."
+          },
+          {
+            "form": "vinodamadbhutaṃ",
+            "gloss": "Vinodam is delight or pleasure. Adbhutam describes it as wondrous."
+          },
+          {
+            "form": "bibhartu",
+            "gloss": "May it hold or bear that delight. The verb belongs to “my mind.”"
+          },
+          {
+            "form": "bhūtabhartari",
+            "gloss": "In the sustainer of beings. The closing word names Śiva as the one in whom that delight is found.",
+            "parts": "bhūta (being) + bhartṛ (bearer, sustainer)"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "c",
+        "body": "The 17-stanza Wikisource text names a sindhurāsura, an elephant demon. The printed lyrics suggest the reading of the 16-stanza Wikisource text, where sphurat describes the elephant hide glinting or moving as Śiva wears it.",
+        "sources": [
+          "base",
+          "parallel",
+          "recording"
+        ],
+        "alternate": [
+          "madāndhasindhurasphurattvaguttarīyamedure"
+        ],
+        "kind": "recording"
+      },
+      {
+        "pada": "b",
+        "title": "Image",
+        "body": "Digvadhū personifies the directions as brides. Their saffron colouring comes from the light of the serpent’s jewel in pāda a. Read the first two pādas as one image.",
+        "sources": [
+          "mohan"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Flowers at his feet",
+    "meaning": "When Indra and the other gods bow, pollen from their crowns dusts Śiva’s footstool. The serpent king binds up his locks. May the one crowned with the moon bring lasting good fortune.",
+    "padas": [
+      {
+        "iast": "sahasralocanaprabhṛtyaśeṣalekhaśekhara",
+        "sense": "From the crests of all the gods, beginning with thousand-eyed Indra …",
+        "glosses": [
+          {
+            "form": "sahasralocana",
+            "gloss": "“Thousand-eyed” names Indra, the first of the gods pictured here.",
+            "parts": "sahasra (thousand) + locana (eye)"
+          },
+          {
+            "form": "prabhṛtyaśeṣalekhaśekhara",
+            "gloss": "Prabhṛti means “beginning with,” aśeṣa means “all,” and lekha here means a god. Śekhara gives their crests. The flowers on those crests appear next."
+          }
+        ]
+      },
+      {
+        "iast": "prasūnadhūlidhoraṇīvidhūsarāṅghripīṭhabhūḥ",
+        "sense": "… streams of flower pollen dust the surface of Śiva’s footstool grey.",
+        "glosses": [
+          {
+            "form": "prasūnadhūlidhoraṇīvidhūsarāṅghripīṭhabhūḥ",
+            "gloss": "Pollen falls as the gods bow. The compound follows it all the way from their flowers to the ground at his feet.",
+            "parts": "prasūna (flower) + dhūli (pollen) + dhoraṇī (stream) + vidhūsara (dust-grey) + aṅghri (foot) + pīṭha (seat or pedestal) + bhū (surface)"
+          }
+        ]
+      },
+      {
+        "iast": "bhujaṅgarājamālayā nibaddhajāṭajūṭakaḥ",
+        "sense": "A garland made of the serpent king binds up the great knot of Śiva’s matted hair.",
+        "glosses": [
+          {
+            "form": "bhujaṅgarāja",
+            "gloss": "The serpent king himself serves as the garland.",
+            "parts": "bhujaṅga (serpent) + rāja (king)"
+          },
+          {
+            "form": "mālayā",
+            "gloss": "With a garland. This ending tells us what is used to bind the hair."
+          },
+          {
+            "form": "nibaddhajāṭajūṭakaḥ",
+            "gloss": "Nibaddha means tied fast. Jāṭajūṭa is the piled knot of matted hair. The whole expression describes the wearer of the knot."
+          }
+        ]
+      },
+      {
+        "iast": "śriye cirāya jāyatāṃ cakorabandhuśekharaḥ",
+        "sense": "May he who wears the moon, the cakora bird’s friend, bring us lasting prosperity.",
+        "ending": "cakorabandhuśekharaḥ",
+        "glosses": [
+          {
+            "form": "śriye",
+            "gloss": "For good fortune or prosperity, the purpose of the prayer."
+          },
+          {
+            "form": "cirāya",
+            "gloss": "For a long time."
+          },
+          {
+            "form": "jāyatāṃ",
+            "gloss": "May he be or arise, here a wish that his presence bring good fortune."
+          },
+          {
+            "form": "cakorabandhu",
+            "gloss": "The bird’s friend is the moon on whose light the cakora is said to feed.",
+            "parts": "cakora (a bird of poetry) + bandhu (friend)"
+          },
+          {
+            "form": "śekharaḥ",
+            "gloss": "Having it as his crest. It is Śiva who wears that moon."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "d",
+        "title": "Poetic name",
+        "body": "The cakora is the bird said to live on moonlight. Its “friend” is the moon, so these last words take you back to Śiva’s crescent crown. The 17-stanza Wikisource text has śriye. Another reading is śriyai, also an appeal for good fortune.",
+        "sources": [
+          "base",
+          "extended"
+        ],
+        "alternate": [
+          "śriyai cirāya jāyatāṃ cakorabandhuśekharaḥ"
+        ]
+      },
+      {
+        "pada": "b",
+        "title": "Pronunciation",
+        "body": "In aṅghri, let ṅ sound back in the mouth, as in English “sing.” Move straight into the voiced, breathy gh and the r. The ī in pīṭha is long.",
+        "sources": [
+          "sounds"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The five arrows",
+    "meaning": "Sparks from the fire of Śiva’s forehead consumed Kāma, the god with five arrows. The ruler of the gods bows to him. A fine crescent shines in his hair. May the great skull-bearer’s matted head bring us good fortune.",
+    "padas": [
+      {
+        "iast": "lalāṭacatvarajvaladdhanañjayasphuliṅgabhā",
+        "sense": "With the light of sparks from the fire that blazes across the wide court of his brow …",
+        "glosses": [
+          {
+            "form": "lalāṭacatvarajvaladdhanañjayasphuliṅgabhā",
+            "gloss": "The poet imagines the broad forehead as an open courtyard. The sparks act on Kāma in the next pāda.",
+            "parts": "lalāṭa (forehead) + catvara (open court) + jvalat (burning) + dhanañjaya (a name of fire) + sphuliṅga (spark) + bhā (light)"
+          }
+        ]
+      },
+      {
+        "iast": "nipītapañcasāyakaṃ namannilimpanāyakam",
+        "sense": "… he drank up Kāma, the bearer of five arrows. The lord of the gods bows before him.",
+        "glosses": [
+          {
+            "form": "nipīta",
+            "gloss": "Drunk up or swallowed. Kāma was consumed by the fire of pāda a."
+          },
+          {
+            "form": "pañcasāyakaṃ",
+            "gloss": "“Five-arrowed” names Kāma, god of love, through the arrows he carries.",
+            "parts": "pañca (five) + sāyaka (arrow)"
+          },
+          {
+            "form": "namannilimpanāyakam",
+            "gloss": "Namat gives the act of bowing. Nilimpa are the celestial beings and nāyaka their leader, who bows to Śiva."
+          }
+        ]
+      },
+      {
+        "iast": "sudhāmayūkhalekhayā virājamānaśekharaṃ",
+        "sense": "A slender streak of the nectar-rayed moon makes his crest shine.",
+        "glosses": [
+          {
+            "form": "sudhāmayūkha",
+            "gloss": "“Nectar-rayed” names the moon through the cool light it sheds.",
+            "parts": "sudhā (nectar) + mayūkha (ray)"
+          },
+          {
+            "form": "lekhayā",
+            "gloss": "By a slender line or streak, the thin crescent."
+          },
+          {
+            "form": "virājamānaśekharaṃ",
+            "gloss": "Virājamāna means gleaming and śekhara is the crest. The shining crest describes the head named in pāda d."
+          }
+        ]
+      },
+      {
+        "iast": "mahākapālisampade śiro jaṭālamastu naḥ",
+        "sense": "May the matted head of Śiva, the great skull-bearer, bring us good fortune.",
+        "ending": "śiro jaṭālamastu naḥ",
+        "glosses": [
+          {
+            "form": "mahākapāli",
+            "gloss": "“Great skull-bearer” names the form of Śiva invoked here.",
+            "parts": "mahā (great) + kapālin (skull-bearer)"
+          },
+          {
+            "form": "sampade",
+            "gloss": "For prosperity or good fortune."
+          },
+          {
+            "form": "śiro",
+            "gloss": "Head, from śiras. It is the subject of the wish."
+          },
+          {
+            "form": "jaṭālamastu",
+            "gloss": "Jaṭālam means covered in matted locks. Astu is “may it be,” referring back to the head."
+          },
+          {
+            "form": "naḥ",
+            "gloss": "For us, the people making the prayer."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "d",
+        "title": "Alternate prayer",
+        "body": "Here the singer invokes the matted head of the great skull-bearer. The 17-stanza Wikisource text has mahaḥ kapāli sampade sarijjaṭālam astu naḥ, bringing in his radiance and the river in his locks. These are different transmitted endings.",
+        "sources": [
+          "ratna",
+          "base"
+        ],
+        "alternate": [
+          "mahaḥ kapāli sampade sarijjaṭālamastu naḥ"
+        ]
+      },
+      {
+        "pada": "b",
+        "title": "Image",
+        "body": "The “five-arrowed one” is Kāma, the god of love. Nipīta means “drunk up.” The fire consumes him here, and the following stanza describes him as an offering to that fire.",
+        "sources": [
+          "mohan"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The three-eyed artist",
+    "meaning": "The fire on Śiva’s fearsome brow took Kāma as an offering. Yet Śiva alone traces the delicate leaf designs on Pārvatī’s breast. My delight is in that three-eyed artist.",
+    "padas": [
+      {
+        "iast": "karālabhālapaṭṭikādhagaddhagaddhagajjvalad",
+        "sense": "Across the fearsome band of his forehead, with a crackle of “dhagat, dhagat, dhagat,” blazes …",
+        "glosses": [
+          {
+            "form": "karāla",
+            "gloss": "Fearsome or terrible, describing the brow."
+          },
+          {
+            "form": "bhālapaṭṭikā",
+            "gloss": "The broad band of his forehead is where the flame appears.",
+            "parts": "bhāla (forehead) + paṭṭikā (band or broad surface)"
+          },
+          {
+            "form": "dhagaddhagaddhagajjvalad",
+            "gloss": "Three crackling strokes lead into jvalat, “blazing.” What blazes is named at the start of pāda b."
+          }
+        ]
+      },
+      {
+        "iast": "dhanañjayāhutīkṛtapracaṇḍapañcasāyake",
+        "sense": "… the fire into which Śiva made the formidable five-arrowed god of love an offering.",
+        "glosses": [
+          {
+            "form": "dhanañjayāhutīkṛtapracaṇḍa",
+            "gloss": "Dhanañjaya here names fire. Āhutī-kṛta means made into a sacrificial offering. Pracaṇḍa, “fierce” or “mighty,” describes Kāma."
+          },
+          {
+            "form": "pañcasāyake",
+            "gloss": "The five arrows identify Kāma as the offering. This description points ahead to Śiva in pāda d.",
+            "parts": "pañca (five) + sāyaka (arrow)"
+          }
+        ]
+      },
+      {
+        "iast": "dharādharendranandinīkucāgracitrapatraka",
+        "sense": "Upon the breast of the mountain king’s daughter, Pārvatī, an intricate design of painted leaves …",
+        "glosses": [
+          {
+            "form": "dharādharendranandinīkucāgracitrapatraka",
+            "gloss": "The image moves from Pārvatī’s name to her breast and finally to the leaf motif. The next pāda supplies the artist who draws it.",
+            "parts": "dharādhara (mountain) + indra (lord) + nandinī (daughter) + kuca (breast) + agra (tip) + citra (painted) + patraka (leaf motif)"
+          }
+        ]
+      },
+      {
+        "iast": "prakalpanaikaśilpini trilocane ratirmama",
+        "sense": "… is the work of one artist alone. My delight is in that artist, the three-eyed Śiva.",
+        "ending": "trilocane ratirmama",
+        "glosses": [
+          {
+            "form": "prakalpanaikaśilpini",
+            "gloss": "Prakalpana is the fashioning of the design, eka means sole, and śilpin is the skilled artist who makes it."
+          },
+          {
+            "form": "trilocane",
+            "gloss": "In the three-eyed one. This identifies the artist as Śiva.",
+            "parts": "tri (three) + locana (eye)"
+          },
+          {
+            "form": "ratirmama",
+            "gloss": "Ratiḥ means delight and mama means “mine.” The singer says where their delight rests."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "b",
+        "kind": "recording",
+        "body": "In dhanañjayāhutīkṛta, āhuti is an offering. The printed lyrics have dharī where this text has hutī. The image here is of Kāma, the archer, offered into the fire of Śiva’s brow.",
+        "sources": [
+          "recording",
+          "base"
+        ]
+      },
+      {
+        "pada": "d",
+        "body": "Ratiḥ gives “my delight is in the three-eyed one.” The Ratnākara and the recording’s lyrics have matiḥ, “my mind” or “my thought.” Both readings turn toward the same three-eyed Śiva.",
+        "sources": [
+          "base",
+          "ratna",
+          "recording"
+        ],
+        "alternate": [
+          "prakalpanaikaśilpini trilocane matirmama"
+        ],
+        "kind": "recording"
+      },
+      {
+        "pada": "a",
+        "title": "Joining the pādas",
+        "body": "At the end of jvalad, the final d meets the aspirated dh that opens dhanañjaya. Hold the contact as you move into the next pāda when reciting the stanza together.",
+        "sources": [
+          "base",
+          "sounds"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The night around his throat",
+    "meaning": "The dark of a moonless night, deepened by fresh banks of cloud, seems tied about Śiva’s throat. Wearing the elephant hide, bearing the Gaṅgā and the moon, he carries the weight of the world. May he grant us well-being.",
+    "padas": [
+      {
+        "iast": "navīnameghamaṇḍalīniruddhadurdharasphurat",
+        "sense": "Hemmed in by banks of fresh rain clouds, an unbearable darkness seems to pulse …",
+        "glosses": [
+          {
+            "form": "navīna",
+            "gloss": "Fresh or newly gathered, describing the clouds."
+          },
+          {
+            "form": "meghamaṇḍalī",
+            "gloss": "A mass or ring of clouds.",
+            "parts": "megha (cloud) + maṇḍalī (circle, mass)"
+          },
+          {
+            "form": "niruddhadurdharasphurat",
+            "gloss": "Niruddha means enclosed, durdhara means hard to bear, and sphurat gives a pulse or quiver. Pāda b names the darkness these words describe."
+          }
+        ]
+      },
+      {
+        "iast": "kuhūniśīthinītamaḥprabandhabaddhakandharaḥ",
+        "sense": "… like the unbroken dark at midnight under a new moon, wrapped tight about Śiva’s neck.",
+        "glosses": [
+          {
+            "form": "kuhūniśīthinītamaḥprabandhabaddhakandharaḥ",
+            "gloss": "The darkness is imagined as a band fastened round the throat. Its depth and colour recall the cloudbank in pāda a.",
+            "parts": "kuhū (new moon) + niśīthinī (night) + tamas (darkness) + prabandha (unbroken stretch) + baddha (bound) + kandhara (neck)"
+          }
+        ]
+      },
+      {
+        "iast": "nilimpanirjharīdharastanotu kṛttisindhuraḥ",
+        "sense": "May he who bears the heavenly river and wears the elephant’s hide bestow …",
+        "glosses": [
+          {
+            "form": "nilimpanirjharī",
+            "gloss": "The heavenly cascade is the Gaṅgā.",
+            "parts": "nilimpa (celestial being) + nirjharī (cascade or stream)"
+          },
+          {
+            "form": "dharastanotu",
+            "gloss": "Dharaḥ is the bearer of that river. Tanotu, “may he bestow,” waits for its object, prosperity, in pāda d."
+          },
+          {
+            "form": "kṛttisindhuraḥ",
+            "gloss": "Kṛtti is a hide, here that of a sindhura or elephant. It serves as Śiva’s garment."
+          }
+        ]
+      },
+      {
+        "iast": "kalānidhānabandhuraḥ śriyaṃ jagaddhurandharaḥ",
+        "sense": "… prosperity. He is lovely with the moon and carries the weight of the world.",
+        "ending": "śriyaṃ jagaddhurandharaḥ",
+        "glosses": [
+          {
+            "form": "kalānidhānabandhuraḥ",
+            "gloss": "The moon is a storehouse (nidhāna) of digits or phases (kalā). Bandhura means made beautiful by it."
+          },
+          {
+            "form": "śriyaṃ",
+            "gloss": "Prosperity or good fortune, the gift asked of him in pāda c."
+          },
+          {
+            "form": "jagaddhurandharaḥ",
+            "gloss": "The one who bears the world’s burden is the giver.",
+            "parts": "jagat (world) + dhur (burden) + dhara (bearer)"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "b",
+        "kind": "recording",
+        "body": "Look near the end of the pāda. The printed lyrics have bandhu where the practice text has baddha, “bound.” Here the darkness of a moonless night wraps around Śiva’s neck.",
+        "sources": [
+          "recording",
+          "base"
+        ]
+      },
+      {
+        "pada": "c",
+        "title": "Two interpretations",
+        "body": "In this reading sindhura means an elephant and kṛtti its hide. Mohan’s English gloss instead brings out redness in the figure wearing the hide. The dark cloud imagery in the first half describes Śiva’s throat.",
+        "sources": [
+          "tattvam",
+          "mohan"
+        ]
+      },
+      {
+        "pada": "d",
+        "title": "Pronunciation",
+        "body": "Take the consonants of jagad-dhurandhara together. The first d closes jagad and the next begins the breathy dh of the word for carrying a burden.",
+        "sources": [
+          "sounds"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The one who cuts through",
+    "meaning": "His throat takes its dark sheen from a mass of blue lotuses in bloom. I worship the one who cuts through desire and worldly becoming, who felled the cities, the sacrifice, the elephant, Andhaka and even Death.",
+    "padas": [
+      {
+        "iast": "praphullanīlapaṅkajaprapañcakālimaprabhā",
+        "sense": "The dark lustre of a whole spread of blue lotuses in full bloom …",
+        "glosses": [
+          {
+            "form": "praphullanīlapaṅkajaprapañcakālimaprabhā",
+            "gloss": "These words supply a colour for Śiva’s throat. Carry the final ā of prabhā straight into the v of pāda b. Together they give prabhāvalambi.",
+            "parts": "praphulla (in full bloom) + nīla (blue) + paṅkaja (lotus) + prapañca (expanse) + kālima (dark hue) + prabhā (lustre)"
+          }
+        ]
+      },
+      {
+        "iast": "valambikaṇṭhakandalīruciprabaddhakandharam",
+        "sense": "… clings to his throat like colour on a tender stem, circling his neck with its sheen.",
+        "glosses": [
+          {
+            "form": "valambi",
+            "gloss": "Hanging on or resting upon. The initial a of avalambi merges with the ā at the end of 9a. Begin this pāda with v, even when practising it on its own.",
+            "parts": "prabhā (lustre) + avalambi (resting on) → prabhāvalambi"
+          },
+          {
+            "form": "kaṇṭhakandalī",
+            "gloss": "The poet likens the throat to the stem of a plant.",
+            "parts": "kaṇṭha (throat) + kandalī (tender shoot or stem)"
+          },
+          {
+            "form": "ruciprabaddhakandharam",
+            "gloss": "Ruci is lustre, prabaddha means bound about, and kandhara is the neck. The image describes the one whom the singer worships in pāda d."
+          }
+        ]
+      },
+      {
+        "iast": "smaracchidaṃ puracchidaṃ bhavacchidaṃ makhacchidaṃ",
+        "sense": "He cuts down Kāma, breaks the cities, cuts through worldly existence and brings down the sacrifice.",
+        "glosses": [
+          {
+            "form": "smaracchidaṃ",
+            "gloss": "The one who cuts down Smara, the god of love. Listen for the same “cutter” ending in each name.",
+            "parts": "smara (Kāma, desire) + chid (cutter, destroyer)"
+          },
+          {
+            "form": "puracchidaṃ",
+            "gloss": "Breaker of Tripura, the three cities. Pura means “city.”"
+          },
+          {
+            "form": "bhavacchidaṃ",
+            "gloss": "One who cuts through bhava, becoming or the cycle of worldly existence."
+          },
+          {
+            "form": "makhacchidaṃ",
+            "gloss": "Breaker of the sacrificial rite. Makha recalls the sacrifice held by Dakṣa."
+          }
+        ]
+      },
+      {
+        "iast": "gajacchidāndhakacchidaṃ tamantakacchidaṃ bhaje",
+        "sense": "I worship him who struck down the elephant and the demon Andhaka, him who cuts down even Death.",
+        "ending": "tamantakacchidaṃ bhaje",
+        "glosses": [
+          {
+            "form": "gajacchidāndhakacchidaṃ",
+            "gloss": "Gaja recalls the elephant demon Gajāsura. Andhaka is the demon who multiplied with each drop of blood. Each name takes its own chid, “one who cuts down.”"
+          },
+          {
+            "form": "tam",
+            "gloss": "Him, gathering all these names into one object of worship."
+          },
+          {
+            "form": "antakacchidaṃ",
+            "gloss": "Antaka is Yama, the god of death. Śiva saves the young Mārkaṇḍeya from him.",
+            "parts": "antaka (Death, the ender) + chid (one who cuts)"
+          },
+          {
+            "form": "bhaje",
+            "gloss": "I worship or devote myself to him."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "b",
+        "kind": "recording",
+        "body": "The printed lyrics continue the comparison with viḍambi and use prabandha near the end. Here valambi connects to the radiance in pāda a, and prabaddha means “bound.” See 9a for both pādas of the alternate reading.",
+        "sources": [
+          "recording",
+          "ratna",
+          "base"
+        ]
+      },
+      {
+        "pada": "a",
+        "body": "This text ends the pāda with kālimaprabhā, a dark radiance. The printed lyrics use kālimacchaṭā, as in the Ratnākara. The comparison between Śiva’s throat and the dark lustre of blue lotuses continues into pāda b.",
+        "sources": [
+          "base",
+          "ratna",
+          "recording"
+        ],
+        "alternate": [
+          "praphullanīlapaṅkajaprapañcakālimacchaṭā",
+          "viḍambikaṇṭhakandharāruciprabandhakandharam"
+        ],
+        "kind": "recording"
+      },
+      {
+        "pada": "c",
+        "title": "Pronunciation",
+        "body": "In smaracchidaṃ, c sounds like the first sound of “chant” and ch is its aspirated partner. Give the cch cluster its full duration. The same ending returns four times in this pāda.",
+        "sources": [
+          "sounds"
+        ]
+      },
+      {
+        "pada": "c",
+        "title": "The cities and the sacrifice",
+        "body": "The three cities are Tripura, fortresses that Śiva destroyed. Satī’s father, Dakṣa, held a sacrifice and excluded Śiva. The same two stories return in 10c.",
+        "sources": [
+          "bhatia9",
+          "daksha",
+          "tattvam"
+        ]
+      },
+      {
+        "pada": "d",
+        "title": "The elephant, Andhaka and Death",
+        "body": "The elephant recalls Gajāsura. In the story of Andhaka, each drop of the demon’s blood that touches the ground produces another Andhaka. The Seven Mothers come to Śiva’s aid. Death is Yama, whom Śiva confronts to save his young devotee Mārkaṇḍeya.",
+        "sources": [
+          "bhatia9",
+          "andhaka",
+          "markandeya"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The one who brings an end",
+    "meaning": "I worship Śiva as a bee drinking the sweetness that flows from the blossoms of Sarvamaṅgalā’s arts. Once more the singer names all that Śiva overcomes, ending with the one who brings even Death to an end.",
+    "padas": [
+      {
+        "iast": "akharvasarvamaṅgalākalākadambamañjarī",
+        "sense": "The many arts of the all-auspicious Goddess burst into abundant clusters of blossom …",
+        "glosses": [
+          {
+            "form": "akharvasarvamaṅgalākalākadambamañjarī",
+            "gloss": "Sarvamaṅgalā names the Goddess. Her arts are pictured as sprays of flowers whose nectar flows into pāda b.",
+            "parts": "akharva (abundant) + sarvamaṅgalā (the all-auspicious Goddess) + kalā (art) + kadamba (cluster) + mañjarī (spray of blossoms)"
+          }
+        ]
+      },
+      {
+        "iast": "rasapravāhamādhurīvijṛmbhaṇāmadhuvratam",
+        "sense": "… and Śiva is the bee who delights in the rich sweetness of their flowing nectar.",
+        "glosses": [
+          {
+            "form": "rasapravāhamādhurīvijṛmbhaṇā",
+            "gloss": "Rasa is nectar or sap, pravāha its flow, mādhurī its sweetness, and vijṛmbhaṇā its unfolding or swelling abundance."
+          },
+          {
+            "form": "madhuvratam",
+            "gloss": "A bee is one whose life is given to honey. The comparison describes Śiva, the object of “I worship” in pāda d.",
+            "parts": "madhu (honey) + vrata (vow or way of life)"
+          }
+        ]
+      },
+      {
+        "iast": "smarāntakaṃ purāntakaṃ bhavāntakaṃ makhāntakaṃ",
+        "sense": "He brings an end to Kāma, to the cities, to worldly becoming and to the sacrificial rite.",
+        "glosses": [
+          {
+            "form": "smarāntakaṃ",
+            "gloss": "The ender of Smara, the god of love. Antaka now gives the recurring sound of this list.",
+            "parts": "smara (Kāma) + antaka (ender)"
+          },
+          {
+            "form": "purāntakaṃ",
+            "gloss": "The one who brought the three cities of Tripura to an end. Listen for pura, “city.”"
+          },
+          {
+            "form": "bhavāntakaṃ",
+            "gloss": "The one who ends bhava, the cycle of worldly existence."
+          },
+          {
+            "form": "makhāntakaṃ",
+            "gloss": "The one who ends the sacrifice (makha) of Dakṣa, Satī’s father."
+          }
+        ]
+      },
+      {
+        "iast": "gajāntakāndhakāntakaṃ tamantakāntakaṃ bhaje",
+        "sense": "I worship him who ended the elephant and the demon Andhaka, him who brings Death itself to an end.",
+        "ending": "tamantakāntakaṃ bhaje",
+        "glosses": [
+          {
+            "form": "gajāntakāndhakāntakaṃ",
+            "gloss": "Gaja recalls the elephant demon Gajāsura. Andhaka is the demon whose blood gave rise to more demons. Antaka, “the ender,” follows each name."
+          },
+          {
+            "form": "tam",
+            "gloss": "Him, the one described throughout the stanza."
+          },
+          {
+            "form": "antakāntakaṃ",
+            "gloss": "The first antaka is Yama, the god of death. The second is Śiva, who overcomes Death to protect Mārkaṇḍeya.",
+            "parts": "antaka (Death) + antaka (ender)"
+          },
+          {
+            "form": "bhaje",
+            "gloss": "I worship him. This verb also completes the description of the bee in pāda b."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "a",
+        "body": "Akharva means great or ample. The Ratnākara and the recording’s lyrics read agarva, “without pride.” Sarvamaṅgalā, “the all-auspicious one,” can be heard as a name of the Goddess.",
+        "sources": [
+          "base",
+          "ratna",
+          "recording"
+        ],
+        "alternate": [
+          "agarvasarvamaṅgalākalākadambamañjarī"
+        ],
+        "kind": "recording"
+      },
+      {
+        "pada": "d",
+        "title": "Memory cue",
+        "body": "Stanza 9 ends its names with chid, “cutter.” Stanza 10 revisits the same series with antaka, “ender.” Both close with bhaje, “I worship.” Recite 9d and 10d together to hear the difference.",
+        "sources": [
+          "base"
+        ]
+      },
+      {
+        "pada": "c",
+        "title": "The stories behind the names",
+        "body": "The order is the same as in 9c–d. After Kāma come Tripura, worldly existence and Dakṣa’s sacrifice. Then come the elephant demon Gajāsura, Andhaka and finally Yama, Death himself.",
+        "sources": [
+          "tattvam",
+          "bhatia9"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The mṛdaṅga sets the dance in motion",
+    "meaning": "Serpents wheel about him. Each breath fans the fire on his brow. The great mṛdaṅga sounds its auspicious strokes, and his fierce dance begins. Victory to Śiva!",
+    "padas": [
+      {
+        "iast": "jayatvadabhravibhramabhramadbhujaṅgamaśvasad",
+        "sense": "Victory to Śiva! In a great swirl his serpents wheel about him, breathing out …",
+        "glosses": [
+          {
+            "form": "jayatv",
+            "gloss": "May he be victorious. This is jayatu as it sounds before the next vowel. Its subject, Śiva, comes at the stanza’s end."
+          },
+          {
+            "form": "adabhravibhramabhramad",
+            "gloss": "Adabhra gives the scale, “great.” Vibhrama is the sweeping movement and bhramat means turning or wheeling."
+          },
+          {
+            "form": "bhujaṅgama",
+            "gloss": "The creature that moves in curves is the serpent.",
+            "parts": "bhujam (in a curve) + gama (going)"
+          },
+          {
+            "form": "śvasad",
+            "gloss": "Breathing. The breath leaves the serpents in pāda b."
+          }
+        ]
+      },
+      {
+        "iast": "vinirgamatkramasphuratkarālabhālahavyavāṭ",
+        "sense": "… and with each breath that escapes, the fierce fire on his brow flares up.",
+        "glosses": [
+          {
+            "form": "vinirgamatkrama",
+            "gloss": "Vinirgamat means issuing forth. Krama brings the breaths one after another."
+          },
+          {
+            "form": "sphuratkarālabhāla",
+            "gloss": "Sphurat is flaring or flashing, karāla is fearsome, and bhāla is the forehead."
+          },
+          {
+            "form": "havyavāṭ",
+            "gloss": "Fire is called the carrier of offerings here. This is the fire the serpent’s breath fans.",
+            "parts": "havya (offering) + vāh (carry)"
+          }
+        ]
+      },
+      {
+        "iast": "dhimiddhimiddhimiddhvananmṛdaṅgatuṅgamaṅgala",
+        "sense": "“Dhimit, dhimit, dhimit” rings the mṛdaṅga, beating out its loud, auspicious …",
+        "glosses": [
+          {
+            "form": "dhimiddhimiddhimiddhvanan",
+            "gloss": "Three drum strokes sound aloud. Dhvanan means resounding and turns the imitated strokes into the voice of the drum."
+          },
+          {
+            "form": "mṛdaṅga",
+            "gloss": "The mṛdaṅga is the drum sounding here. In mṛ-daṅ-ga, ṛ supplies the vowel of the first syllable.",
+            "parts": "mṛd (clay) + aṅga (body)"
+          },
+          {
+            "form": "tuṅgamaṅgala",
+            "gloss": "Tuṅga gives the sound its height or strength. Maṅgala calls it auspicious. Both describe the dhvani, “sound,” that opens pāda d."
+          }
+        ]
+      },
+      {
+        "iast": "dhvanikramapravartitapracaṇḍatāṇḍavaḥ śivaḥ",
+        "sense": "… sequence of sounds. It sets Śiva’s fierce dance in motion. May he be victorious!",
+        "ending": "dhvanikramapravartitapracaṇḍatāṇḍavaḥ śivaḥ",
+        "glosses": [
+          {
+            "form": "dhvanikramapravartitapracaṇḍatāṇḍavaḥ",
+            "gloss": "The successive sounds set the dance going. This whole chain describes the dancer.",
+            "parts": "dhvani (sound) + krama (succession) + pravartita (set in motion) + pracaṇḍa (fierce) + tāṇḍava (dance)"
+          },
+          {
+            "form": "śivaḥ",
+            "gloss": "Śiva, the long-awaited subject of jayatu, “may he be victorious,” in pāda a."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "b",
+        "kind": "recording",
+        "body": "The printed lyrics begin with the crackling sound dhagad-dhagad, also found in the Ratnākara. Here vinirgamatkramasphurat carries the motion of the serpents’ breath from pāda a into the flare of the fire.",
+        "sources": [
+          "recording",
+          "ratna",
+          "base"
+        ]
+      },
+      {
+        "pada": "a",
+        "body": "The printed lyrics end this pāda with sphurad, suggesting movement or a flash. The practice text has śvasad, “breathing.” The serpents’ breath sets the fire on Śiva’s brow flickering.",
+        "sources": [
+          "base",
+          "ratna",
+          "recording"
+        ],
+        "kind": "recording"
+      },
+      {
+        "pada": "c",
+        "title": "Pronunciation",
+        "body": "The rhythm here begins with dental dh, in contrast to the retroflex ḍ of the drum in stanza 1. Mṛdaṅga has three vowel sounds, ṛ, a and a.",
+        "sources": [
+          "sounds"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "To see with equal eyes",
+    "meaning": "A stone or a fine bed, a serpent or a string of pearls, a jewel or a clod, a friend or an adversary, grass or lotus eyes, a subject or a sovereign. When will my mind meet each pair evenly as I worship Sadāśiva?",
+    "padas": [
+      {
+        "iast": "dṛṣadvicitratalpayorbhujaṅgamauktikasrajor",
+        "sense": "Whether faced with a stone or a sumptuous bed, a snake or a necklace of pearls …",
+        "glosses": [
+          {
+            "form": "dṛṣadvicitratalpayor",
+            "gloss": "Dṛṣad is a stone. Vicitra means ornate and talpa means bed. The ending groups the two things as a pair."
+          },
+          {
+            "form": "bhujaṅga",
+            "gloss": "A serpent, the first member of the next pair."
+          },
+          {
+            "form": "mauktikasrajor",
+            "gloss": "A pearl garland is the serpent’s counterpart. The question about meeting all these things equally comes in pāda d.",
+            "parts": "mauktika (pearl) + sraj (garland)"
+          }
+        ]
+      },
+      {
+        "iast": "gariṣṭharatnaloṣṭhayoḥ suhṛdvipakṣapakṣayoḥ",
+        "sense": "… a priceless jewel or a clod of earth, a friend or someone on the opposing side …",
+        "glosses": [
+          {
+            "form": "gariṣṭharatnaloṣṭhayoḥ",
+            "gloss": "The pair sets a highly prized jewel alongside a lump of earth.",
+            "parts": "gariṣṭha (most precious) + ratna (gem) + loṣṭha (clod of earth) · the ending -yoḥ refers to the pair"
+          },
+          {
+            "form": "suhṛdvipakṣapakṣayoḥ",
+            "gloss": "Suhṛd is a friend. Vipakṣa is the opposing side and pakṣa a side or party. The paired ending asks how the mind meets friend and foe."
+          }
+        ]
+      },
+      {
+        "iast": "tṛṇāravindacakṣuṣoḥ prajāmahīmahendrayoḥ",
+        "sense": "… a blade of grass or a lotus-eyed beauty, an ordinary subject or the ruler of the earth …",
+        "glosses": [
+          {
+            "form": "tṛṇāravindacakṣuṣoḥ",
+            "gloss": "Tṛṇa is grass. Aravinda is a lotus and cakṣus an eye. The comparison places a blade of grass beside someone with lotus-like eyes."
+          },
+          {
+            "form": "prajā",
+            "gloss": "The people or subjects of a realm, paired with their sovereign."
+          },
+          {
+            "form": "mahīmahendrayoḥ",
+            "gloss": "The great lord of the earth, completing the last pair.",
+            "parts": "mahī (earth) + mahendra (great sovereign)"
+          }
+        ]
+      },
+      {
+        "iast": "samaṃ pravartayan manaḥ kadā sadāśivaṃ bhaje",
+        "sense": "… when will I worship the ever-auspicious Śiva, turning my mind equally toward each?",
+        "ending": "kadā sadāśivaṃ bhaje",
+        "glosses": [
+          {
+            "form": "samaṃ",
+            "gloss": "Evenly, in the same way toward either member of each pair."
+          },
+          {
+            "form": "pravartayan",
+            "gloss": "Directing or setting in motion. The singer is the one directing the mind."
+          },
+          {
+            "form": "manaḥ",
+            "gloss": "The mind, which the singer hopes to train."
+          },
+          {
+            "form": "kadā",
+            "gloss": "When? The question reaches back over all six pairs."
+          },
+          {
+            "form": "sadāśivaṃ",
+            "gloss": "Sadāśiva, the ever-auspicious one, is the object of worship.",
+            "parts": "sadā (always) + śiva (auspicious)"
+          },
+          {
+            "form": "bhaje",
+            "gloss": "I worship. With kadā it expresses longing, “when shall I worship?”"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "d",
+        "title": "Two ways to ask",
+        "body": "This edition shares the Ratnākara reading samaṃ pravartayan manaḥ, “directing my mind equally,” with the printed lyrics. The 17-stanza Wikisource text asks samapravṛttikaḥ kadā sadāśivaṃ bhajāmy aham, “When shall I, even-handed toward all of these, worship Sadāśiva?”",
+        "sources": [
+          "recording",
+          "ratna",
+          "base"
+        ],
+        "alternate": [
+          "samapravṛttikaḥ kadā sadāśivaṃ bhajāmyaham"
+        ]
+      },
+      {
+        "pada": "c",
+        "title": "Image",
+        "body": "The pairs move from things to people. Tṛṇa is grass, while aravindacakṣus evokes lotus eyes or a lotus-eyed person. Prajā and the earthly sovereign complete the series.",
+        "sources": [
+          "bhatia12"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Beside the heavenly river",
+    "meaning": "When shall I dwell in a hollow beside the Gaṅgā, troubled thoughts released and folded hands raised above my head? My gaze resting on his brow, when shall I know the joy of saying “Śiva”?",
+    "padas": [
+      {
+        "iast": "kadā nilimpanirjharīnikuñjakoṭare vasan",
+        "sense": "When shall I dwell in a hollow beneath the boughs beside the heavenly Gaṅgā …",
+        "glosses": [
+          {
+            "form": "kadā",
+            "gloss": "When? The singer returns to this question in pāda d."
+          },
+          {
+            "form": "nilimpanirjharīnikuñjakoṭare",
+            "gloss": "The place of retreat is a hollow in a bower by the heavenly stream.",
+            "parts": "nilimpa (celestial being) + nirjharī (stream) + nikuñja (bower) + koṭara (hollow)"
+          },
+          {
+            "form": "vasan",
+            "gloss": "Dwelling or living there. The person speaking imagines doing so."
+          }
+        ]
+      },
+      {
+        "iast": "vimuktadurmatiḥ sadā śiraḥsthamañjaliṃ vahan",
+        "sense": "… free of troubled thoughts, always holding my palms joined above my head …",
+        "glosses": [
+          {
+            "form": "vimuktadurmatiḥ",
+            "gloss": "One whose unwholesome thoughts have been let go.",
+            "parts": "vimukta (freed) + durmati (ill intent or troubled thought)"
+          },
+          {
+            "form": "sadā",
+            "gloss": "Always, throughout this act of devotion."
+          },
+          {
+            "form": "śiraḥsthamañjaliṃ",
+            "gloss": "Śiraḥ is the head, stha means resting there, and añjali is the gesture of joining the palms."
+          },
+          {
+            "form": "vahan",
+            "gloss": "Bearing or holding. The worshipper keeps the hands raised in that gesture."
+          }
+        ]
+      },
+      {
+        "iast": "vimuktalolalocano lalāmabhālalagnakaḥ",
+        "sense": "… my eyes free of their restless wandering, my gaze fixed on Śiva’s beautiful brow …",
+        "glosses": [
+          {
+            "form": "vimukta",
+            "gloss": "Released or freed, here from the restlessness of the eyes."
+          },
+          {
+            "form": "lolalocano",
+            "gloss": "The eyes are described as restless. The joined ending -o belongs to the description of the worshipper.",
+            "parts": "lola (restless) + locana (eye)"
+          },
+          {
+            "form": "lalāmabhālalagnakaḥ",
+            "gloss": "Lalāma conveys beauty or distinction, bhāla means brow, and lagnakaḥ means intent upon or fixed on it."
+          }
+        ]
+      },
+      {
+        "iast": "śiveti mantramuccaran kadā sukhī bhavāmyaham",
+        "sense": "… uttering the mantra “Śiva”? When shall I know such happiness?",
+        "ending": "kadā sukhī bhavāmyaham",
+        "glosses": [
+          {
+            "form": "śiveti",
+            "gloss": "Śiva is the name being spoken. Iti closes the quotation, as if setting quotation marks round the name."
+          },
+          {
+            "form": "mantramuccaran",
+            "gloss": "The singer is uttering the mantra aloud.",
+            "parts": "mantram (the mantra) + uccaran (uttering)"
+          },
+          {
+            "form": "kadā",
+            "gloss": "When? The question begun in pāda a returns."
+          },
+          {
+            "form": "sukhī",
+            "gloss": "Happy or at ease. It describes the speaker."
+          },
+          {
+            "form": "bhavāmyaham",
+            "gloss": "Bhavāmi is “I become” and aham is “I.” Together with sukhī the words ask, “When shall I be happy?”"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "c",
+        "title": "Alternate reading",
+        "body": "This edition takes vimuktalolalocano lalāmabhālalagnakaḥ from the 16-stanza Wikisource text. In the reading beginning vilolalolalocano, Mohan and her students describe Śiva’s eyes as restless. Here it is the worshipper whose gaze settles on Śiva’s brow.",
+        "sources": [
+          "parallel",
+          "mohan"
+        ],
+        "alternate": [
+          "vilolalolalocano lalāmabhālalagnakaḥ"
+        ]
+      },
+      {
+        "pada": "c",
+        "title": "Pāda c in the 17-stanza Wikisource text",
+        "body": "The 17-stanza Wikisource text runs this pāda together, ending in lagnakaṃ. The practice text separates locano and lalāma° and ends in lagnakaḥ, describing the worshipper whose gaze rests on Śiva’s brow.",
+        "sources": [
+          "base",
+          "parallel"
+        ],
+        "alternate": [
+          "vimuktalolalocanālalāmabhālalagnakaṃ"
+        ]
+      },
+      {
+        "pada": "d",
+        "title": "Pronunciation",
+        "body": "Śiva + iti becomes śiveti. Say the long e as a single vowel. Keep the short final a of the unjoined name Śiva when practising the word on its own.",
+        "sources": [
+          "base",
+          "syllables"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Jasmine and radiance",
+    "meaning": "Nectar falls from jasmine woven into the hair of celestial women. May the gathered radiance of Śiva’s limbs, the highest dwelling of supreme splendour, bring our hearts joy by day and by night.",
+    "padas": [
+      {
+        "iast": "nilimpanāthanāgarīkadambamaulamallikā",
+        "sense": "From the jasmine that crowns the hair of the ladies of the heavenly court …",
+        "glosses": [
+          {
+            "form": "nilimpanāthanāgarīkadambamaulamallikā",
+            "gloss": "On this reading the flowers belong to a company of celestial women. Another reading places the jasmine in Pārvatī’s hair.",
+            "parts": "nilimpa (celestial being) + nātha (lord) + nāgarī (lady) + kadamba (group) + maula (of the crown) + mallikā (jasmine)"
+          }
+        ]
+      },
+      {
+        "iast": "nigumphanirbharakṣaranmadhūṣṇikāmanoharaḥ",
+        "sense": "… fall rich drops of nectar from the woven flowers, making his radiance lovely.",
+        "glosses": [
+          {
+            "form": "nigumphanirbhara",
+            "gloss": "Nigumpha evokes flowers woven together. Nirbhara suggests fullness or abundance."
+          },
+          {
+            "form": "kṣaranmadhūṣṇikā",
+            "gloss": "Kṣarat is dripping. Madhūṣṇikā is understood here as little drops of nectar from the blossoms."
+          },
+          {
+            "form": "manoharaḥ",
+            "gloss": "Captivating the heart. What the whole image makes lovely is the radiance named in pāda d.",
+            "parts": "manas (mind or heart) + hara (captivating)"
+          }
+        ]
+      },
+      {
+        "iast": "tanotu no manomudaṃ vinodinīmaharniśaṃ",
+        "sense": "May that radiance fill our hearts with joy to gladden us by day and by night.",
+        "glosses": [
+          {
+            "form": "tanotu",
+            "gloss": "May it spread or bestow. The subject, the gathered radiance, comes in pāda d."
+          },
+          {
+            "form": "no",
+            "gloss": "To us. This is naḥ as it sounds before the following m."
+          },
+          {
+            "form": "manomudaṃ",
+            "gloss": "Joy of the heart or mind, what the singer asks for.",
+            "parts": "manas (heart or mind) + mud (joy)"
+          },
+          {
+            "form": "vinodinīmaharniśaṃ",
+            "gloss": "Vinodinīm means delight-giving and describes the joy. Aharniśam means by day and by night."
+          }
+        ]
+      },
+      {
+        "iast": "paraśriyaḥ paraṃ padaṃ tadaṅgajatviṣāṃ cayaḥ",
+        "sense": "The gathered rays born of his limbs are the highest dwelling of supreme splendour.",
+        "ending": "tadaṅgajatviṣāṃ cayaḥ",
+        "glosses": [
+          {
+            "form": "paraśriyaḥ",
+            "gloss": "Of highest beauty or supreme good fortune. The ending links it to its dwelling."
+          },
+          {
+            "form": "paraṃ padaṃ",
+            "gloss": "The highest place, abode or state."
+          },
+          {
+            "form": "tadaṅgaja",
+            "gloss": "Born (ja) from his (tad) limbs (aṅga). These words qualify the rays."
+          },
+          {
+            "form": "tviṣāṃ cayaḥ",
+            "gloss": "The mass of those rays is the subject of “may it bestow” in pāda c.",
+            "parts": "tviṣām (of rays, of splendours) + cayaḥ (gathering)"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "d",
+        "kind": "recording",
+        "body": "The printed lyrics begin with pariśraya. This edition reads paraśriyaḥ, “of supreme splendour.” It goes with paraṃ padam, “the highest dwelling,” and describes the radiance of Śiva’s limbs.",
+        "sources": [
+          "recording",
+          "base"
+        ]
+      },
+      {
+        "pada": "a",
+        "title": "Two interpretations",
+        "body": "Whose flowers are these? The Sanskrit Documents appendix describes flowers woven into the hair of heavenly beings. Kiran Bhatia identifies the woman as Pārvatī and reads the jasmine as hers. Both follow its fragrance into the radiance of Śiva in pāda d.",
+        "sources": [
+          "mohan",
+          "bhatia14"
+        ]
+      },
+      {
+        "pada": "c",
+        "title": "Pronunciation",
+        "body": "Aharniśam means “day and night.” The joined pāda runs vinodinīm aharniśaṃ. Keep the long ī before m, then carry the voice into the next a.",
+        "sources": [
+          "base"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The wedding song",
+    "meaning": "Brilliant as the fire beneath the ocean, the sound spreads blessing. The eight great powers give it voice. Amid the wedding songs the name “Śiva” rings out. May its blessing prevail throughout the world.",
+    "padas": [
+      {
+        "iast": "pracaṇḍavāḍavānalaprabhāśubhapracāraṇī",
+        "sense": "Blazing like the fierce fire beneath the ocean, the wedding chant spreads blessing …",
+        "glosses": [
+          {
+            "form": "pracaṇḍavāḍavānalaprabhāśubhapracāraṇī",
+            "gloss": "The legendary underwater fire supplies the comparison for brilliance. The wedding sound comes into focus in pāda c.",
+            "parts": "pracaṇḍa (fierce) + vāḍava (submarine fire) + anala (fire) + prabhā (brilliance) + śubha (good) + pracāraṇī (spreading)"
+          }
+        ]
+      },
+      {
+        "iast": "mahāṣṭasiddhikāminījanāvahūtajalpanā",
+        "sense": "… voiced by a company of women in whom the eight great powers take form.",
+        "glosses": [
+          {
+            "form": "mahāṣṭasiddhi",
+            "gloss": "The eight great siddhis are powers of accomplishment, personified in this reading as women.",
+            "parts": "mahā (great) + aṣṭa (eight) + siddhi (accomplishment or power)"
+          },
+          {
+            "form": "kāminījanāvahūtajalpanā",
+            "gloss": "The chant takes shape in the women’s voices. In jana + avahūta the two short a vowels merge into one long ā. Say janāvahūta in one flow.",
+            "parts": "kāminī (woman) + jana (company) + avahūta (called out) + jalpanā (speech or murmur)"
+          }
+        ]
+      },
+      {
+        "iast": "vimuktavāmalocanāvivāhakālikadhvaniḥ",
+        "sense": "The bright-eyed women give voice to a song at the time of the wedding.",
+        "glosses": [
+          {
+            "form": "vimuktavāmalocanā",
+            "gloss": "Vimukta suggests letting loose or giving forth. Vāma-locanā brings in the women with lovely eyes who voice the song in this reading."
+          },
+          {
+            "form": "vivāhakālikadhvaniḥ",
+            "gloss": "The sound heard on the occasion of the wedding is the song itself.",
+            "parts": "vivāha (wedding) + kālika (belonging to the time) + dhvani (sound)"
+          }
+        ]
+      },
+      {
+        "iast": "śiveti mantrabhūṣaṇā jagajjayāya jāyatām",
+        "sense": "The mantra “Śiva” adorns the song. May it rise in triumph throughout the world.",
+        "ending": "jagajjayāya jāyatām",
+        "glosses": [
+          {
+            "form": "śiveti",
+            "gloss": "Śiva followed by iti quotes the name exactly as it is sung."
+          },
+          {
+            "form": "mantrabhūṣaṇā",
+            "gloss": "The mantra is the ornament the song wears.",
+            "parts": "mantra (sacred utterance) + bhūṣaṇa (ornament)"
+          },
+          {
+            "form": "jagajjayāya",
+            "gloss": "Jagat is the world. Jayāya means for victory or triumph."
+          },
+          {
+            "form": "jāyatām",
+            "gloss": "May it arise or come to be. Together the final words wish the chant victory in the world."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "d",
+        "kind": "recording",
+        "body": "This edition reads mantrabhūṣaṇā, ending in ā. The video description prints an apparent typing error ending in -go. Bhatia’s commentary gives a separate reading, mantrabhūṣaṇo, ending in -ṇo.",
+        "sources": [
+          "recording",
+          "base",
+          "bhatia15"
+        ]
+      },
+      {
+        "pada": "c",
+        "kind": "recording",
+        "body": "The printed lyrics give vāmalocano, ending in o. The 17-stanza Wikisource text has the feminine ending ā in vāmalocanā. Keep that long vowel as the compound continues into vivāha, “wedding.”",
+        "sources": [
+          "recording",
+          "base"
+        ]
+      },
+      {
+        "pada": "d",
+        "title": "Two interpretations",
+        "body": "Bhatia hears the name “Śiva” as the foremost mantra, sung at the wedding by personified powers and celestial women. The Sanskrit Documents appendix describes Śakti spreading welfare together with the wedding chant. This edition follows the feminine reading mantrabhūṣaṇā.",
+        "sources": [
+          "bhatia15",
+          "mohan",
+          "base"
+        ]
+      },
+      {
+        "pada": "a",
+        "title": "Pronunciation",
+        "body": "Vāḍavānala joins vāḍava and anala. The two a vowels at that join become one long ā. Curl the tongue tip back for ḍ and bring it forward again for the following v.",
+        "sources": [
+          "sounds"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Reading, remembering, speaking",
+    "meaning": "Whoever reads, remembers and recites this hymn comes, again and again, to clarity and to devotion to Hara, the teacher. In the devotional reading followed here, recollecting Śaṅkara loosens delusion’s hold.",
+    "padas": [
+      {
+        "iast": "imaṃ hi nityamevamuktamuttamottamaṃ stavaṃ",
+        "sense": "This very hymn of praise, the finest of all, spoken in this way day after day …",
+        "glosses": [
+          {
+            "form": "imaṃ hi",
+            "gloss": "Imam points to “this” hymn. Hi gives emphasis, “indeed.”"
+          },
+          {
+            "form": "nityamevamuktam",
+            "gloss": "Nityam means continually or daily, evam means thus, and uktam means spoken. Daily also carries forward into the acts of recitation in pāda b."
+          },
+          {
+            "form": "uttamottamaṃ",
+            "gloss": "A doubling of “highest” to mean the very finest.",
+            "parts": "uttama (highest) + uttama (highest)"
+          },
+          {
+            "form": "stavaṃ",
+            "gloss": "A hymn of praise, the object of reading, remembering and speaking in the next pāda."
+          }
+        ]
+      },
+      {
+        "iast": "paṭhan smaran bruvannaro viśuddhimeti santatam",
+        "sense": "… whoever reads it, remembers it and speaks it aloud comes continually to purity.",
+        "glosses": [
+          {
+            "form": "paṭhan",
+            "gloss": "Reading or reciting the text."
+          },
+          {
+            "form": "smaran",
+            "gloss": "Remembering it, calling it to mind."
+          },
+          {
+            "form": "bruvannaro",
+            "gloss": "Bruvan means speaking and naraḥ is a person. It is this person who does all three things."
+          },
+          {
+            "form": "viśuddhimeti",
+            "gloss": "Comes to purity. Eti gives the motion toward it.",
+            "parts": "viśuddhim (purity or clarity) + eti (comes to)"
+          },
+          {
+            "form": "santatam",
+            "gloss": "Continually or without interruption."
+          }
+        ]
+      },
+      {
+        "iast": "hare gurau subhaktimāśu yāti nānyathā gatiṃ",
+        "sense": "The reciter swiftly comes to deep devotion to Hara, the teacher, and takes no other course.",
+        "glosses": [
+          {
+            "form": "hare gurau",
+            "gloss": "In Hara, in the teacher. This can name Śiva as the teacher, or express devotion both to Śiva and to one’s guru."
+          },
+          {
+            "form": "subhaktimāśu",
+            "gloss": "Deep devotion, attained swiftly. Āśu belongs with the following verb.",
+            "parts": "su (deep or good) + bhaktim (devotion) + āśu (quickly)"
+          },
+          {
+            "form": "yāti",
+            "gloss": "Goes to or attains."
+          },
+          {
+            "form": "nānyathā gatiṃ",
+            "gloss": "The reciter takes no other path. In na + anyathā, the two short a vowels become one long ā. Say nānyathā, with the first syllable nā.",
+            "parts": "na (not) + anyathā (otherwise) + gatim (course or destination)"
+          }
+        ]
+      },
+      {
+        "iast": "vimohanaṃ hi dehināṃ suśaṅkarasya cintanam",
+        "sense": "For embodied beings, contemplation of gracious Śaṅkara dispels bewilderment.",
+        "ending": "suśaṅkarasya cintanam",
+        "glosses": [
+          {
+            "form": "vimohanaṃ",
+            "gloss": "Bewilderment or enchantment is the image. The devotional reading followed here understands contemplation as release from its hold."
+          },
+          {
+            "form": "hi",
+            "gloss": "For, or indeed. This gives the reason for the claim in pāda c."
+          },
+          {
+            "form": "dehināṃ",
+            "gloss": "Of embodied beings, literally “of those who have a body.”"
+          },
+          {
+            "form": "suśaṅkarasya",
+            "gloss": "Of gracious Śaṅkara, a name of Śiva. He is the one contemplated.",
+            "parts": "su (good, gracious) + śaṅkara (giver of well-being)"
+          },
+          {
+            "form": "cintanam",
+            "gloss": "Contemplation or sustained remembrance. This is the act to which the stanza attributes that change."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "d",
+        "kind": "recording",
+        "body": "The printed lyrics have the separate word tu, “but” or “indeed,” before Śaṅkarasya. This edition joins su- to the name in suśaṅkarasya, emphasising Śaṅkara’s goodness.",
+        "sources": [
+          "recording",
+          "base"
+        ]
+      },
+      {
+        "pada": "a",
+        "title": "Stanza order",
+        "body": "This is the first of two stanzas on the fruit of recitation, called phalaśruti. In the 15-stanza text it follows stanza 13 directly and is numbered 14. Pāda b names three ways to engage with the hymn, by reading, remembering and reciting it.",
+        "sources": [
+          "base",
+          "tattvam"
+        ]
+      },
+      {
+        "pada": "c",
+        "title": "Two ways to hear the address",
+        "body": "Hara is a name of Śiva. Mohan and her students understand hare gurau as “in Hara, the teacher.” OpenSadhaka’s commentary on stanza 14 of the shorter text takes Hara and the guru as two objects of devotion.",
+        "sources": [
+          "mohan"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "At the close of worship",
+    "meaning": "At twilight, as worship ends, someone recites the ten-headed Rāvaṇa’s song in praise of Śambhu. To that devotee Śambhu grants enduring, kindly fortune, pictured with chariots, elephants and horses.",
+    "padas": [
+      {
+        "iast": "pūjāvasānasamaye daśavaktragītaṃ",
+        "sense": "As worship draws to a close, the devotee takes up the hymn sung by ten-faced Rāvaṇa.",
+        "glosses": [
+          {
+            "form": "pūjāvasānasamaye",
+            "gloss": "At the time when worship ends. The locative ending marks the occasion.",
+            "parts": "pūjā (worship) + avasāna (end) + samaya (time)"
+          },
+          {
+            "form": "daśavaktragītaṃ",
+            "gloss": "Daśa means ten, vaktra means face or mouth, and gītam means sung. The description identifies the hymn the devotee recites in pāda b."
+          }
+        ]
+      },
+      {
+        "iast": "yaḥ śambhupūjanaparaṃ paṭhati pradoṣe",
+        "sense": "Whoever recites this hymn in worship of Śambhu at twilight …",
+        "glosses": [
+          {
+            "form": "yaḥ",
+            "gloss": "Whoever. The corresponding tasya in pāda c identifies who receives the gift."
+          },
+          {
+            "form": "śambhupūjanaparaṃ",
+            "gloss": "The hymn is dedicated to worshipping Śambhu, a name of Śiva.",
+            "parts": "śambhu (Śiva) + pūjana (worship) + para (devoted to)"
+          },
+          {
+            "form": "paṭhati",
+            "gloss": "Reads or recites it."
+          },
+          {
+            "form": "pradoṣe",
+            "gloss": "At twilight, the time specified for the recitation."
+          }
+        ]
+      },
+      {
+        "iast": "tasya sthirāṃ rathagajendraturaṅgayuktāṃ",
+        "sense": "… to that person comes enduring fortune, attended by chariots, lordly elephants and horses.",
+        "glosses": [
+          {
+            "form": "tasya",
+            "gloss": "Of that person, here the one to whom Śambhu makes his gift."
+          },
+          {
+            "form": "sthirāṃ",
+            "gloss": "Lasting or steadfast. This feminine adjective describes Lakṣmī, named in the next pāda."
+          },
+          {
+            "form": "rathagajendraturaṅgayuktāṃ",
+            "gloss": "Furnished with all three. This description also belongs to the fortune Śambhu gives.",
+            "parts": "ratha (chariot) + gajendra (lordly elephant) + turaṅga (horse) + yukta (furnished with)"
+          }
+        ]
+      },
+      {
+        "iast": "lakṣmīṃ sadaiva sumukhīṃ pradadāti śambhuḥ",
+        "sense": "Śambhu grants that devotee Lakṣmī, gracious-faced Fortune, always favourably disposed.",
+        "ending": "pradadāti śambhuḥ",
+        "glosses": [
+          {
+            "form": "lakṣmīṃ",
+            "gloss": "Lakṣmī, fortune personified, is the gift. The descriptions in pāda c point forward to her."
+          },
+          {
+            "form": "sadaiva",
+            "gloss": "Sadā means always and eva adds emphasis."
+          },
+          {
+            "form": "sumukhīṃ",
+            "gloss": "Fair-faced or kindly disposed. It pictures Fortune turning a favourable face toward the devotee."
+          },
+          {
+            "form": "pradadāti",
+            "gloss": "Bestows, the main verb of the promise.",
+            "parts": "pra (forth) + dadāti (gives)"
+          },
+          {
+            "form": "śambhuḥ",
+            "gloss": "Śambhu is the giver. His name completes both the sentence and the hymn."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "pada": "b",
+        "kind": "recording",
+        "body": "The printed lyrics use pūjanam idaṃ, “this worship.” In the practice text, śambhupūjanaparaṃ describes the hymn as devoted to the worship of Śambhu, another name for Śiva.",
+        "sources": [
+          "recording",
+          "base"
+        ]
+      },
+      {
+        "pada": "a",
+        "title": "Change of metre",
+        "body": "The ending moves into Vasantatilakā, with fourteen syllables in each pāda. Listen for the change from the sixteen-syllable pādas of the earlier stanzas. Daśavaktra, the ten-faced one, names Rāvaṇa.",
+        "sources": [
+          "extended"
+        ]
+      },
+      {
+        "pada": "d",
+        "title": "Alternate blessing",
+        "body": "Here Śambhu gives gracious Lakṣmī always, sadaiva sumukhīm. The 17-stanza Wikisource text reads prasādasamaye, “at the time of grace.” Lakṣmī can be heard as personified Fortune and as the prosperity she grants.",
+        "sources": [
+          "ratna",
+          "base",
+          "mohan"
+        ],
+        "alternate": [
+          "lakṣmīṃ prasādasamaye pradadāti śambhuḥ"
+        ]
+      }
+    ]
+  }
+]
