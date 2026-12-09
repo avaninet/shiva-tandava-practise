@@ -1,8 +1,8 @@
 # Reusing the Shiva Tandava Stotram practice companion
 
-App by [Avani Meriwether](mailto:avani@avaninet.com) · [Practice companion](https://avaninet.github.io/shiva-tandava-practise/) · 8 December 2026
+App by [Avani Meriwether](mailto:avani@avaninet.com) · [Practice companion](https://avaninet.github.io/shiva-tandava-practise/) · 9 December 2026
 
-The following terms apply only to rights the project can grant. No ownership is claimed over the traditional hymn, public-domain material, other people’s work or material that does not qualify for copyright. The app, study materials and preview were made with AI assistance. The credit above identifies who prepared and maintains the app.
+The following terms apply only to rights the project can grant. No ownership is claimed over the traditional hymn, public-domain material, other people’s work or material that does not qualify for copyright. The app, study materials, emblem and preview were made with AI assistance. The credit above identifies who prepared and maintains the app.
 
 ## Study edition — CC BY-SA 4.0
 
@@ -24,12 +24,12 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-## Social preview — CC0 1.0
+## Header emblem and social preview — CC0 1.0
 
-Avani Meriwether dedicates any rights held by the project in the AI-generated illustration and lettering in `social-preview.jpg` to the public under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The project asks for no credit or permission for reuse of that image.
+Avani Meriwether dedicates any rights held by the project in the bronze header emblem (including its inline SVG) and the illustration and lettering in `social-preview.jpg` to the public under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The project asks for no credit or permission for reuse of either image. The Python code that draws the emblem is covered by 0BSD above.
 
 ## Fonts and external materials
 
-Noto Serif is copyright 2022 The Noto Project Authors. Its bundled font files and the copies embedded in the app remain under the [SIL Open Font License 1.1](fonts/OFL.txt). The licence text is also included in the standalone HTML.
+Tiro Devanagari Sanskrit is copyright 2020 [The Indigo Project Authors](https://github.com/TiroTypeworks/Indigo). Its bundled font files and the copies embedded in the app remain under the [SIL Open Font License 1.1](fonts/OFL.txt). The licence text is also included in the standalone HTML.
 
 The linked performance by Anubhav Mishra and Abhishek Prajapati is credited to Nothing but Shiva and Aadi Shakti Entertainment. The recording is hosted externally. This project grants no rights to that recording, its published lyric sheet, or independent editions, translations, commentaries, images or other third-party materials cited in the notes.

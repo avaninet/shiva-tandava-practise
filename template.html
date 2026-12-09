@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#19131d">
+<meta name="theme-color" content="#1b2420">
 <meta name="author" content="Avani Meriwether">
 <meta name="description" content="$description">
 <link rel="canonical" href="$site">
@@ -13,8 +13,8 @@
 <meta property="og:description" content="$description">
 <meta property="og:image" content="${site}social-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1734">
-<meta property="og:image:height" content="907">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="945">
 <meta property="og:image:alt" content="$share_alt">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="$share_title">
@@ -28,17 +28,31 @@
 <a class="skip" href="#text">Skip to the text</a>
 <header class="mast">
   <div class="cover">
-    <div class="cover-title">
-      <p class="sanskrit-title" lang="sa">शिवताण्डवस्तोत्रम्</p>
-      <h1>Shiva Tandava <span class="title-end"><em>Stotram</em> <span class="title-flame" aria-hidden="true">🔥</span></span></h1>
-      <p class="intro"><span lang="sa-Latn">Śiva</span>’s drum sounds, the <span lang="sa-Latn">Gaṅgā</span> tumbles through his hair, and the dance begins. Learn the hymn’s 17 stanzas one <span lang="sa-Latn">pāda</span> (a quarter of a stanza) at a time, then chant them together.</p>
-      <div class="cover-actions">
-        <a class="primary" id="resume" hidden></a>
-        <a class="recording" href="$recording" target="_blank" rel="noopener"><span class="play-icon" aria-hidden="true">▶</span> Listen to the full recitation <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-        <button id="about-trigger" type="button" aria-haspopup="dialog" hidden>About the hymn</button>
-        <a id="about-link" href="#about-content">About the hymn</a>
+    <div class="cover-frame">
+      <div class="cover-title">
+        <div class="cover-text">
+          <p class="sanskrit-title" lang="sa">शिवताण्डवस्तोत्रम्</p>
+          <h1>Shiva Tandava Stotram</h1>
+          <p class="intro"><span lang="sa-Latn">Śiva</span>’s drum sounds, the <span lang="sa-Latn">Gaṅgā</span> tumbles through his hair, and the dance begins. Learn the hymn’s 17 stanzas one <span lang="sa-Latn">pāda</span> (a quarter of a stanza) at a time, then chant them together.</p>
+          <div class="cover-actions">
+            <a class="primary" id="resume" hidden></a>
+            <a class="recording" href="$recording" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg> Listen to the full recitation <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 2h7v7M12 2 4 10"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            <button id="about-trigger" type="button" aria-haspopup="dialog" hidden>About the hymn</button>
+            <a id="about-link" href="#about-content">About the hymn</a>
+          </div>
+        </div>
+        $emblem
       </div>
     </div>
+    <section class="rhythm-band" aria-labelledby="rhythm-band-title">
+      <div class="rhythm-band-text">
+        <p id="rhythm-band-title">The rhythm of 1a</p>
+        <p>Stanzas 1–16 use <span lang="sa-Latn">Pañcacāmara</span>: eight <span class="nowrap">light–heavy</span> pairs to every <span lang="sa-Latn">pāda</span>.</p>
+      </div>
+      <ol class="beats" role="list" aria-label="Syllables of pāda 1a, in light–heavy pairs">
+        $beats
+      </ol>
+    </section>
   </div>
 </header>
 <nav class="modebar" aria-label="Companion">
@@ -163,20 +177,20 @@
         <p>The archived 16-stanza Wikisource text is a separate version. It omits the wedding stanza and supplies the reading in 13c. On Sanskrit Documents, Dr Sarasvati Mohan and her students are credited for the first fifteen stanzas of the shorter text. The two additional stanzas appear in an appendix.</p>
         <h3>Credits and reuse</h3>
         <p>Avani Meriwether prepared this companion with AI assistance. The Sanskrit adapts the work of <a href="https://sa.wikisource.org/wiki/Special:PermanentLink/418608">Sanskrit Wikisource contributors</a>. The study edition, including the IAST, English translations, word explanations and notes, is shared under <a href="$license">CC BY-SA 4.0</a>. You may share and adapt it. Credit the edition and its sources, link to the licence, note any changes and share adaptations on the same terms.</p>
-        <p>The app code uses <a href="https://opensource.org/license/0bsd">0BSD</a>. The AI-generated social preview is dedicated under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Noto Serif is distributed under the SIL Open Font License 1.1. The linked recording is credited to Nothing but Shiva and Aadi Shakti Entertainment.</p>
+        <p>The app code uses <a href="https://opensource.org/license/0bsd">0BSD</a>. The header emblem and social preview are dedicated under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Tiro Devanagari Sanskrit is distributed under the SIL Open Font License 1.1. The linked recording is credited to Nothing but Shiva and Aadi Shakti Entertainment.</p>
         <p>These terms cover only rights the project can grant. No ownership is claimed over the traditional hymn or works by others. The recording and cited works retain their own terms. See the <a href="$repo/blob/main/LICENSE.md">licences and suggested credit</a>.</p>
         <h3>Texts, commentaries and sound guide</h3><ul class="source-list">$sources</ul>
       </div>
     </details>
     <div class="colophon">
       <span>App by <a href="mailto:avani@avaninet.com">Avani Meriwether</a></span>
-      <span>Last updated <time datetime="2026-12-08">Dec 8, 2026</time></span>
+      <span>Last updated <time datetime="2026-12-09">Dec 9, 2026</time></span>
       <a href="$repo">GitHub</a>
       <a href="$repo/blob/main/LICENSE.md">Credits &amp; licences</a>
     </div>
   </div>
 </footer>
-<p class="print-credit">Shiva Tandava Stotram · Study edition prepared by Avani Meriwether with AI assistance · Dec 8, 2026<br>Sanskrit adapted from Sanskrit Wikisource contributors · sa.wikisource.org/wiki/Special:PermanentLink/418608<br>Study edition including English · CC BY-SA 4.0 · creativecommons.org/licenses/by-sa/4.0/ · avaninet.github.io/shiva-tandava-practise/</p>
+<p class="print-credit">Shiva Tandava Stotram · Study edition prepared by Avani Meriwether with AI assistance · Dec 9, 2026<br>Sanskrit adapted from Sanskrit Wikisource contributors · sa.wikisource.org/wiki/Special:PermanentLink/418608<br>Study edition including English · CC BY-SA 4.0 · creativecommons.org/licenses/by-sa/4.0/ · avaninet.github.io/shiva-tandava-practise/</p>
 <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-sheet">
   <form method="dialog"><button class="close-about" aria-label="Close About">Close <span aria-hidden="true">×</span></button></form>
 </div></dialog>

@@ -1,12 +1,12 @@
 # Shiva Tandava Stotram practice companion
 
-[Open the practice companion](https://avaninet.github.io/shiva-tandava-practise/) · App by [Avani Meriwether](mailto:avani@avaninet.com) · Last updated Dec 8, 2026
+[Open the practice companion](https://avaninet.github.io/shiva-tandava-practise/) · App by [Avani Meriwether](mailto:avani@avaninet.com) · Last updated Dec 9, 2026
 
 Read and practise all 17 stanzas. For offline use, [download index.html](https://github.com/avaninet/shiva-tandava-practise/raw/refs/heads/main/index.html) and open it in a browser. The Sanskrit, explanations and practice cards are built into the page and work offline. [Listen to the full recording on Nothing but Shiva](https://www.youtube.com/watch?v=u2f3oowGvuc) to hear Anubhav Mishra and Abhishek Prajapati’s performance.
 
 ## Practise
 
-- Pick a stanza in the index. Each pāda shows the recited Sanskrit, its pronunciation and its English translation. Open the line to follow every word or phrase in order, including the component words of the featured compound. “Show the rhythm” marks heavy syllables in the continuous Roman line.
+- The header illustrates the metre of pāda 1a. This example stays the same as you practise. Pick a stanza in the index. Each pāda shows the recited Sanskrit, its pronunciation and its English translation. Open the line to follow every word or phrase in order, including the component words of the featured compound. “Show the rhythm” marks heavy syllables in the continuous Roman line.
 - [Full hymn](index.html#all) pairs each of the 68 Sanskrit pādas and its transliteration with its English sense. On a narrow screen, the translation sits below its Sanskrit. As you scroll, the stanza index, Reader and Practice cards follow your place. Use Back after opening a card to return to the same passage.
 - On return visits, use **Continue at stanza …** to reopen your last passage or exercise. In **Card display**, choose Devanagari, IAST or both, and show or hide the English cue. The answer still includes its English explanation. Your browser stores these choices and the last address locally when available. Direct links always take precedence.
 - On phones the practice controls stay in reach as you scroll. On a keyboard, Space reveals or hides the answer and the left and right arrows change cards. When a disclosure has focus, Space operates that disclosure.
@@ -31,14 +31,22 @@ The [licence guide](LICENSE.md) includes suggested attribution and explains what
 | --- | --- |
 | App code | [Zero-Clause BSD](https://opensource.org/license/0bsd) |
 | Adapted Sanskrit, IAST and English study materials | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [AI-generated social preview](social-preview.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Noto Serif fonts | [SIL Open Font License 1.1](fonts/OFL.txt) |
+| Header emblem and [social preview](social-preview.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Tiro Devanagari Sanskrit fonts | [SIL Open Font License 1.1](fonts/OFL.txt) |
 
 The recording is linked for listening on the publisher’s site. No rights to the recording or to separately published commentaries are granted here.
 
 ## Maintain the page
 
-The build embeds the Latin and Latin Extended subsets of [Noto Serif from Fontsource](https://github.com/fontsource/font-files/tree/main/fonts/variable/noto-serif) with their [SIL Open Font License](fonts/OFL.txt). In `breaks.txt`, a vertical bar marks an optional break within a joined word. The builder checks each spelling against the main text and alternate readings. It keeps Devanagari conjuncts together when mapping those breaks.
+The build embeds five [Tiro Devanagari Sanskrit](https://github.com/TiroTypeworks/Indigo) WOFF2 files and their [SIL Open Font License](fonts/OFL.txt). The supplied edition includes regular Devanagari and both regular and italic Latin and Latin Extended subsets. To refresh them from `@fontsource/tiro-devanagari-sanskrit`, use the weight 400 files. Keep the full Devanagari block and shaping features when making `fonts/tiro-deva.woff2`.
+
+```sh
+pyftsubset tiro-devanagari-sanskrit-devanagari-400-normal.woff2 --unicodes=U+0900-097F,U+200C-200D,U+25CC,U+0020 --layout-features='*' --flavor=woff2 --output-file=fonts/tiro-deva.woff2
+```
+
+The ordinary build needs no font tools or network connection. It draws the bronze emblem inline from `tiruvasi.py`. Run `python tiruvasi.py bronze` for a standalone SVG with its own title. The social card is a separate 1800 × 945 JPEG.
+
+In `breaks.txt`, a vertical bar marks an optional break within a joined word. The builder checks each spelling against the main text and alternate readings. It keeps Devanagari conjuncts together when mapping those breaks.
 
 Edit `verses.json` for the recitation text, English translations, word help and sourced notes. In each pāda, `sense` translates the full line. The ordered `glosses` entries give the sung `form`, its English `gloss` and, where helpful, a `parts` breakdown. The build checks that the forms cover the Sanskrit exactly in order. Each fourth pāda includes its recall ending, which must begin at a word boundary. Use `template.html`, `companion.css` and `practice.js` for the shared layout and controls. From this directory run:
 

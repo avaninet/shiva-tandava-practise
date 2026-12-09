@@ -8,15 +8,20 @@ import string
 import unicodedata
 from pathlib import Path
 
+import tiruvasi
+
 ROOT = Path(__file__).resolve().parent
 SITE = "https://avaninet.github.io/shiva-tandava-practise/"
 REPO = "https://github.com/avaninet/shiva-tandava-practise"
 SHARE_TITLE = "Shiva Tandava Stotram · A recitation companion"
 DESCRIPTION = ("Read all 17 stanzas in Devanagari and IAST with line-by-line English. "
                "Unpack Sanskrit compounds, follow the rhythm and practise from memory.")
-SHARE_ALT = ("Shiva Tandava Stotram — A recitation companion. Shiva in profile, "
-             "with a crescent moon in his hair and a ring of orange flames.")
+SHARE_ALT = ("Shiva Tandava Stotram — A recitation companion. A bronze ring of flames "
+             "on a plinth, around a hand drum and a young crescent moon.")
 LETTERS = "abcd"
+# A fixed example in the header avoids giving away the current practice card.
+EXAMPLE_PAIRS = (("ja", "ṭā"), ("ṭa", "vī"), ("ga", "laj"), ("ja", "la"),
+                 ("pra", "vā"), ("ha", "pā"), ("vi", "ta"), ("stha", "le"))
 RECORDING = "https://www.youtube.com/watch?v=u2f3oowGvuc"
 SOURCES = {
     "base": ("17-stanza Wikisource text", "https://sa.wikisource.org/wiki/Special:PermanentLink/418608"),
@@ -88,9 +93,12 @@ def prose(text):
 def styles():
     fonts = ROOT / "fonts"
     css = (ROOT / "companion.css").read_text(encoding="utf-8")
-    for subset in ("latin", "latin-ext"):
-        filename = f"fonts/noto-serif-{subset}-wght-normal.woff2"
-        data = base64.b64encode((ROOT / filename).read_bytes()).decode("ascii")
+    for subset in ("deva", "latin", "latin-ext", "latin-italic", "latin-ext-italic"):
+        filename = f"fonts/tiro-{subset}.woff2"
+        data = (ROOT / filename).read_bytes()
+        if css.count(filename) != 1 or not data.startswith(b"wOF2"):
+            raise ValueError(f"Check font file and @font-face for {filename}")
+        data = base64.b64encode(data).decode("ascii")
         css = css.replace(filename, "data:font/woff2;base64," + data)
     return "/*\n" + (fonts / "OFL.txt").read_text(encoding="utf-8") + "\n*/\n" + css
 
@@ -242,7 +250,7 @@ def stanza(number, v):
     join = (f'<a class="action" href="#join/{number}/d">Join stanzas {number}–{number + 1} →</a>'
             if number < 17 else '<a class="action" href="#join/16/d">Revisit the 16–17 transition →</a>')
     return f'''<article id="verse-{number}" class="stanza" data-number="{number}">
-        <p class="rubric">Stanza {number:02d} <span>/ 17</span></p>
+        <p class="rubric">Stanza {number} <span>of 17</span></p>
         <h2 tabindex="-1">{esc(v["title"])}</h2>
         <div class="padas">{rows}</div>
         <div class="interpretation"><h3>Meaning</h3><p>{prose(v["meaning"])}</p></div>
@@ -254,13 +262,20 @@ def build():
     verses = json.loads((ROOT / "verses.json").read_text(encoding="utf-8"))
     if len(verses) != 17:
         raise ValueError("The extended edition has 17 stanzas")
+    example = "".join(light + heavy for light, heavy in EXAMPLE_PAIRS)
+    if len(EXAMPLE_PAIRS) != 8 or example != verses[0]["padas"][0]["iast"].replace(" ", ""):
+        raise ValueError("The eight pairs in the header must match pāda 1a")
+    beats = "\n        ".join(
+        f'<li lang="sa-Latn"><span>{esc(light)}</span><span class="heavy">{esc(heavy)}</span></li>'
+        for light, heavy in EXAMPLE_PAIRS)
     words = {w for v in verses for p in v["padas"] for w in p["iast"].split()}
     words.update(w for v in verses for note in v["notes"] for alt in note.get("alternate", []) for w in alt.split())
     if BREAKS.keys() - words:
         raise ValueError(f"Unmatched words in breaks.txt: {BREAKS.keys() - words}")
     nav = "".join(f'<li><a href="#verse-{i}" data-verse="{i}"><span>{i:02d}</span>{esc(v["title"])}</a></li>'
                   for i, v in enumerate(verses, 1))
-    fields = dict(styles=styles(),
+    fields = dict(styles=styles(), beats=beats,
+                  emblem=tiruvasi.svg("bronze", ident="emb", size=240, decorative=True),
                   site=SITE, repo=REPO, share_title=esc(SHARE_TITLE),
                   description=esc(DESCRIPTION), share_alt=esc(SHARE_ALT),
                   script=(ROOT / "practice.js").read_text(encoding="utf-8"),
