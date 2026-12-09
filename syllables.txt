@@ -1,0 +1,70 @@
+# Pāda followed by editorial akṣara boundaries. Spaces in the source remain in verses.json.
+# Keep conjuncts with the following vowel, bind ṃ and ḥ to the preceding vowel.
+1a  ja ṭā ṭa vī ga la jja la pra vā ha pā vi ta stha le
+1b  ga le’ va la mbya la mbi tāṃ bhu ja ṅga tu ṅga mā li kām
+1c  ḍa ma ḍḍa ma ḍḍa ma ḍḍa ma nni nā da va ḍḍa ma rva yaṃ
+1d  ca kā ra ca ṇḍa tā ṇḍa vaṃ ta no tu naḥ śi vaḥ śi vam
+2a  ja ṭā ka ṭā ha sa mbhra ma bhra ma nni li mpa ni rjha rī
+2b  vi lo la vī ci va lla rī vi rā ja mā na mū rdha ni
+2c  dha ga ddha ga ddha ga jjva la lla lā ṭa pa ṭṭa pā va ke
+2d  ki śo ra ca ndra śe kha re ra tiḥ pra ti kṣa ṇaṃ ma ma
+3a  dha rā dha re ndra na ndi nī vi lā sa ba ndhu ba ndhu ra
+3b  sphu ra ddi ga nta sa nta ti pra mo da mā na mā na se
+3c  kṛ pā ka ṭā kṣa dho ra ṇī ni ru ddha du rdha rā pa di
+3d  kva ci ddi ga mba re ma no vi no da me tu va stu ni
+4a  ja ṭā bhu ja ṅga pi ṅga la sphu ra tpha ṇā ma ṇi pra bhā
+4b  ka da mba ku ṅku ma dra va pra li pta di gva dhū mu khe
+4c  ma dā ndha si ndhu rā su ra tva gu tta rī ya me du re
+4d  ma no vi no da ma dbhu taṃ bi bha rtu bhū ta bha rta ri
+5a  sa ha sra lo ca na pra bhṛ tya śe ṣa le kha śe kha ra
+5b  pra sū na dhū li dho ra ṇī vi dhū sa rā ṅghri pī ṭha bhūḥ
+5c  bhu ja ṅga rā ja mā la yā ni ba ddha jā ṭa jū ṭa kaḥ
+5d  śri ye ci rā ya jā ya tāṃ ca ko ra ba ndhu śe kha raḥ
+6a  la lā ṭa ca tva ra jva la ddha na ñja ya sphu li ṅga bhā
+6b  ni pī ta pa ñca sā ya kaṃ na ma nni li mpa nā ya kam
+6c  su dhā ma yū kha le kha yā vi rā ja mā na śe kha raṃ
+6d  ma hā ka pā li sa mpa de śi ro ja ṭā la ma stu naḥ
+7a  ka rā la bhā la pa ṭṭi kā dha ga ddha ga ddha ga jjva lad
+7b  dha na ñja yā hu tī kṛ ta pra ca ṇḍa pa ñca sā ya ke
+7c  dha rā dha re ndra na ndi nī ku cā gra ci tra pa tra ka
+7d  pra ka lpa nai ka śi lpi ni tri lo ca ne ra ti rma ma
+8a  na vī na me gha ma ṇḍa lī ni ru ddha du rdha ra sphu rat
+8b  ku hū ni śī thi nī ta maḥ pra ba ndha ba ddha ka ndha raḥ
+8c  ni li mpa ni rjha rī dha ra sta no tu kṛ tti si ndhu raḥ
+8d  ka lā ni dhā na ba ndhu raḥ śri yaṃ ja ga ddhu ra ndha raḥ
+9a  pra phu lla nī la pa ṅka ja pra pa ñca kā li ma pra bhā
+9b  va la mbi ka ṇṭha ka nda lī ru ci pra ba ddha ka ndha ram
+9c  sma ra cchi daṃ pu ra cchi daṃ bha va cchi daṃ ma kha cchi daṃ
+9d  ga ja cchi dā ndha ka cchi daṃ ta ma nta ka cchi daṃ bha je
+10a a kha rva sa rva ma ṅga lā ka lā ka da mba ma ñja rī
+10b ra sa pra vā ha mā dhu rī vi jṛ mbha ṇā ma dhu vra tam
+10c sma rā nta kaṃ pu rā nta kaṃ bha vā nta kaṃ ma khā nta kaṃ
+10d ga jā nta kā ndha kā nta kaṃ ta ma nta kā nta kaṃ bha je
+11a ja ya tva da bhra vi bhra ma bhra ma dbhu ja ṅga ma śva sad
+11b vi ni rga ma tkra ma sphu ra tka rā la bhā la ha vya vāṭ
+11c dhi mi ddhi mi ddhi mi ddhva na nmṛ da ṅga tu ṅga ma ṅga la
+11d dhva ni kra ma pra va rti ta pra ca ṇḍa tā ṇḍa vaḥ śi vaḥ
+12a dṛ ṣa dvi ci tra ta lpa yo rbhu ja ṅga mau kti ka sra jor
+12b ga ri ṣṭha ra tna lo ṣṭha yoḥ su hṛ dvi pa kṣa pa kṣa yoḥ
+12c tṛ ṇā ra vi nda ca kṣu ṣoḥ pra jā ma hī ma he ndra yoḥ
+12d sa maṃ pra va rta yan ma naḥ ka dā sa dā śi vaṃ bha je
+13a ka dā ni li mpa ni rjha rī ni ku ñja ko ṭa re va san
+13b vi mu kta du rma tiḥ sa dā śi raḥ stha ma ñja liṃ va han
+13c vi mu kta lo la lo ca no la lā ma bhā la la gna kaḥ
+13d śi ve ti ma ntra mu cca ran ka dā su khī bha vā mya ham
+14a ni li mpa nā tha nā ga rī ka da mba mau la ma lli kā
+14b ni gu mpha ni rbha ra kṣa ra nma dhū ṣṇi kā ma no ha raḥ
+14c ta no tu no ma no mu daṃ vi no di nī ma ha rni śaṃ
+14d pa ra śri yaḥ pa raṃ pa daṃ ta da ṅga ja tvi ṣāṃ ca yaḥ
+15a pra ca ṇḍa vā ḍa vā na la pra bhā śu bha pra cā ra ṇī
+15b ma hā ṣṭa si ddhi kā mi nī ja nā va hū ta ja lpa nā
+15c vi mu kta vā ma lo ca nā vi vā ha kā li ka dhva niḥ
+15d śi ve ti ma ntra bhū ṣa ṇā ja ga jja yā ya jā ya tām
+16a i maṃ hi ni tya me va mu kta mu tta mo tta maṃ sta vaṃ
+16b pa ṭhan sma ran bru va nna ro vi śu ddhi me ti sa nta tam
+16c ha re gu rau su bha kti mā śu yā ti nā nya thā ga tiṃ
+16d vi mo ha naṃ hi de hi nāṃ su śa ṅka ra sya ci nta nam
+17a pū jā va sā na sa ma ye da śa va ktra gī taṃ
+17b yaḥ śa mbhu pū ja na pa raṃ pa ṭha ti pra do ṣe
+17c ta sya sthi rāṃ ra tha ga je ndra tu ra ṅga yu ktāṃ
+17d la kṣmīṃ sa dai va su mu khīṃ pra da dā ti śa mbhuḥ

@@ -6,7 +6,7 @@ The following terms apply only to rights the project can grant. No ownership is 
 
 ## Study edition — CC BY-SA 4.0
 
-The adapted Sanskrit text, IAST transliteration, English translations, explanations, pronunciation guide, practice prompts, editorial notes and study data are shared under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). This includes the study content of `verses.json`, `breaks.txt`, the templates and the generated page.
+The adapted Sanskrit text, IAST transliteration, English translations, explanations, pronunciation guide, practice prompts, editorial notes and study data are shared under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). This includes the study content of `verses.json`, the optional word breaks in `breaks.txt`, the syllable divisions in `syllables.txt`, and the explanations, hints and practice prompts in the reader and generated page.
 
 You may share and adapt the edition, including commercially. Give credit, link to the licence, retain relevant source notices and identify your changes. When sharing an adaptation, use the same licence or a compatible licence as allowed by [the terms](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en). These requirements do not limit uses already allowed by law.
 
@@ -18,7 +18,7 @@ The edition normalises spellings and word divisions, selects variant readings, m
 
 ## App code — Zero-Clause BSD (0BSD)
 
-The following [0BSD licence](https://opensource.org/license/0bsd) applies to the project’s Python, JavaScript, CSS and HTML implementation, including the code embedded in `index.html`. The study content, artwork and fonts have their own terms.
+The following [0BSD licence](https://opensource.org/license/0bsd) applies to the project’s Python, JavaScript, CSS and HTML implementation, including the build and test scripts, `startup.js`, `practice.js` and the code embedded in `index.html`. The study content, artwork and fonts have their own terms.
 
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
 

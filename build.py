@@ -7,6 +7,7 @@ import re
 import string
 import unicodedata
 from pathlib import Path
+from typing import NamedTuple
 
 import tiruvasi
 
@@ -19,9 +20,6 @@ DESCRIPTION = ("Read all 17 stanzas in Devanagari and IAST with line-by-line Eng
 SHARE_ALT = ("Shiva Tandava Stotram — A recitation companion. A bronze ring of flames "
              "on a plinth, around a hand drum and a young crescent moon.")
 LETTERS = "abcd"
-# A fixed example in the header avoids giving away the current practice card.
-EXAMPLE_PAIRS = (("ja", "ṭā"), ("ṭa", "vī"), ("ga", "laj"), ("ja", "la"),
-                 ("pra", "vā"), ("ha", "pā"), ("vi", "ta"), ("stha", "le"))
 RECORDING = "https://www.youtube.com/watch?v=u2f3oowGvuc"
 SOURCES = {
     "base": ("17-stanza Wikisource text", "https://sa.wikisource.org/wiki/Special:PermanentLink/418608"),
@@ -31,6 +29,8 @@ SOURCES = {
     "recording": ("Published lyrics on YouTube", RECORDING),
     "extended": ("Sanskrit Documents · extended text and metre", "https://sanskritdocuments.org/doc_shiva/shivtAND.html"),
     "mohan": ("Sanskrit Documents · word meanings and appendix", "https://sanskritdocuments.org/doc_shiva/shivTAND_meaning.html"),
+    "opensadhaka": ("OpenSadhaka · Shiva Tandava Stotram, stanza 14 of the shorter edition",
+                    "https://www.opensadhaka.com/stotras/shiva-tandava-stotram/verse-14"),
     "bhatia9": ("Kiran Bhatia · stanza 9", "https://www.vyakhya.org/sts-top/sts-vyakhya/sts-9/"),
     "markandeya": ("The Met · Mārkaṇḍeya", "https://www.metmuseum.org/art/collection/search/78266"),
     "daksha": ("The Met · Satī and Dakṣa", "https://www.metmuseum.org/art/collection/search/55034"),
@@ -79,11 +79,12 @@ vrata yama yukta
 WORD = re.compile(r"[^\W\d_]+")
 
 
-def prose(text):
+def prose(text, *, components=False):
     """Label Sanskrit for speech engines while retaining the author's plain text."""
     def mark(match):
         word = match.group()
-        if word.lower() in SANSKRIT or not word.isascii():
+        if (word.lower() in SANSKRIT or not word.isascii()
+                or (components and word in {"jala", "catvara", "agra", "gama", "mud"})):
             return f'<i lang="sa-Latn">{word}</i>'
         return word
 
@@ -122,8 +123,17 @@ def devanagari(text):
 
 def link(key):
     name, url = SOURCES[key]
-    attrs = ' target="_blank" rel="noopener"' if key == "recording" else ""
-    return f'<a href="{esc(url)}"{attrs}>{esc(name)}</a>'
+    return f'<a href="{esc(url)}">{esc(name)}</a>'
+
+
+def external_links(page):
+    """Apply the same new-tab notification to template and generated links."""
+    def mark(match):
+        attrs, body = match.groups()
+        return (f'<a{attrs} target="_blank" rel="noopener">{body}'
+                '<span class="sr-only"> (opens in a new tab)</span></a>')
+
+    return re.sub(r'<a( [^>]*?href="https?://[^"]+"[^>]*)>(.*?)</a>', mark, page, flags=re.S)
 
 
 def break_points(text):
@@ -157,29 +167,132 @@ def reading(text, points, *, term=False):
             f'<span class="{roman}" lang="sa-Latn">{wrapped(text, points)}</span>')
 
 
-def rhythm_line(text, number, letter, points):
-    """Mark vowel nuclei without inserting artificial breaks in the chanted words."""
+def read_units(path):
+    units = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        key, *parts = line.split()
+        if key in units or not re.fullmatch(r"(?:[1-9]|1[0-7])[a-d]", key):
+            raise ValueError(f"Duplicate or invalid pāda in syllables.txt: {key}")
+        units[key] = parts
+    expected = {f"{n}{letter}" for n in range(1, 18) for letter in LETTERS}
+    missing = expected - units.keys()
+    if missing:
+        raise ValueError(f"Missing pādas in syllables.txt: {', '.join(sorted(missing))}")
+    return units
+
+
+UNITS = read_units(ROOT / "syllables.txt")
+LEGEND = '<span class="weight-key"><span>Light</span><span class="heavy">Heavy</span></span>'
+
+
+class Weight(NamedTuple):
+    kind: str
+    reason: str
+    cluster: bool = False
+
+
+def following_cluster(number, letter):
+    """Read the validated onset of the following pāda, treating aspirates as single sounds."""
+    index = LETTERS.index(letter) + 1
+    key = f"{number + index // 4}{LETTERS[index % 4]}"
+    if key not in UNITS:
+        return None
+    sounds = TOKENS.findall(UNITS[key][0])
+    onset = sounds[:next((i for i, t in enumerate(sounds) if t in VOWELS), 0)]
+    return (key, onset) if len(onset) >= 2 else None
+
+
+def weight(vowel, between, last, following=None):
+    """Classify the nucleus from the continuous line, independent of display groups."""
+    tail = [t for t in between if t not in (" ", "’")]
+    if vowel not in ("a", "i", "u", "ṛ", "ḷ"):
+        return Weight("G", f"The vowel {vowel} is long.")
+    if tail and tail[0] in ("ṃ", "ḥ"):
+        name = "anusvāra" if tail[0] == "ṃ" else "visarga"
+        return Weight("G", f"The short vowel {vowel} is followed by {name} ({tail[0]}).")
+    if last:
+        if tail:
+            return Weight("G", f"The consonant {tail[-1]} closes the syllable.")
+        if following:
+            key, sounds = following
+            return Weight("G", f"The vowel {vowel} stays short. In continuous recitation, the next pāda "
+                          f"({key}) begins with {len(sounds)} consonant sounds ({' + '.join(sounds)}). "
+                          "When practising this pāda alone, count its last syllable as heavy.", cluster=True)
+        return Weight("G", "The vowel stays short. Count the last syllable of this pāda as heavy.")
+    if len(tail) >= 2:
+        across = " across the word boundary" if " " in between else ""
+        return Weight("G", f"The short vowel {vowel} comes before {len(tail)} consonant sounds"
+                      f"{across} ({' + '.join(tail)}).", cluster=True)
+    return Weight("L", f"The vowel {vowel} is short and no consonant cluster follows it.")
+
+
+def scan(text, number, letter):
     tokens = TOKENS.findall(text)
     nuclei = [i for i, token in enumerate(tokens) if token in VOWELS]
-    weights = []
-    for start, end in zip(nuclei, nuclei[1:] + [len(tokens)]):
-        tail = [t for t in tokens[start + 1:end] if t not in (" ", "’")]
-        heavy = (tokens[start] not in ("a", "i", "u", "ṛ", "ḷ") or len(tail) >= 2
-                 or any(t in ("ṃ", "ḥ") for t in tail) or start == nuclei[-1])
-        weights.append("G" if heavy else "L")
-        if heavy:
-            tokens[start] = f"<b>{tokens[start]}</b>"
+    following = following_cluster(number, letter)
+    readings = [weight(tokens[i], tokens[i + 1:j], j == len(tokens), following)
+                for i, j in zip(nuclei, nuclei[1:] + [len(tokens)])]
     pattern = "GGLGLLLGLLGLGG" if number == 17 else "LG" * 8
-    if "".join(weights) != pattern:
-        raise ValueError(f"Check the metre at {number}{letter}: {''.join(weights)}")
-    result = []
+    actual = "".join(reading.kind for reading in readings)
+    if actual != pattern:
+        raise ValueError(f"Check the metre at {number}{letter}: {actual}")
+    return readings
+
+
+def validate_units(text, key, parts):
+    """Preserve each printed word and never split a conjunct inside it."""
     offset = 0
-    for raw, marked in zip(TOKENS.findall(text), tokens):
-        if offset in points:
-            result.append("<wbr>")
-        result.append(marked)
-        offset += len(raw)
-    return "".join(result)
+    for part in parts:
+        end = offset + len(part)
+        at_word_end = end == len(text) or text[end:end + 1] == " "
+        if (not text.startswith(part, offset)
+                or part.startswith(("ṃ", "ḥ", "’"))
+                or sum(t in VOWELS for t in TOKENS.findall(part)) != 1
+                or (not at_word_end and devanagari(part).endswith("्"))):
+            raise ValueError(f"Check the syllable boundaries at {key}: {part}")
+        offset = end + 1 if end < len(text) and at_word_end else end
+    tokens = [t for t in TOKENS.findall(text) if t != " "]
+    if (offset != len(text)
+            or [t for part in parts for t in TOKENS.findall(part)] != tokens
+            or "".join(map(devanagari, parts)) != devanagari(text).replace(" ", "")):
+        raise ValueError(f"Check the syllable boundaries at {key}")
+
+
+def rhythm_line(text, number, letter):
+    key = f"{number}{letter}"
+    parts = UNITS[key]
+    validate_units(text, key, parts)
+    readings = scan(text, number, letter)
+    closing = number == 17
+    cells = []
+    for i, (part, reading) in enumerate(zip(parts, readings, strict=True), 1):
+        label = "Heavy" if reading.kind == "G" else "Light"
+        cluster = " data-cluster" if reading.cluster else ""
+        cells.append(
+            f'<button type="button" disabled class="unit {label.lower()}" data-why="{esc(reading.reason)}"{cluster}>'
+            f'<span class="sr-only">{i} · {label} · </span>'
+            f'<span lang="sa">{devanagari(part)}</span><span lang="sa-Latn">{esc(part)}</span></button>')
+    step = 3 if closing else 2
+    groups = "".join('<span class="unit-group">' + "".join(cells[i:i+step]) + '</span>'
+                     for i in range(0, len(cells), step))
+    metre = "Vasantatilakā" if closing else "Pañcacāmara"
+    layout = "closing" if closing else "pairs"
+    return (f'<details class="rhythm-help"><summary>Rhythm · {key}</summary>'
+            f'<div class="scan"><div class="scan-head"><span><i lang="sa-Latn">{metre}</i>'
+            f' · {len(parts)} syllables</span>{LEGEND}</div>'
+            f'<div class="unit-grid {layout}" role="group" aria-label="Pāda {key}, syllable weights">'
+            f'{groups}</div><p class="reason"><span class="select-tip js-only">Select a syllable. </span>'
+            '<span class="explanation" aria-live="polite" aria-atomic="true">'
+            'A short vowel before two or more consonant sounds counts as heavy.</span></p></div></details>')
+
+
+def example_pairs(parts):
+    """Use the same editorial syllables for the introduction and guide."""
+    return "\n        ".join(
+        f'<li lang="sa-Latn"><span>{esc(light)}</span><span class="heavy">{esc(heavy)}</span></li>'
+        for light, heavy in zip(parts[::2], parts[1::2], strict=True))
 
 
 def notes_for(notes, letter):
@@ -209,7 +322,7 @@ def gloss_list(p, address, points):
         start = len(p["iast"]) - len(remaining)
         breaks = [i - start for i in points if start < i < start + len(form)]
         remaining = remaining[len(form):].lstrip(" ")
-        parts = f'<p class="components">{prose(item["parts"])}</p>' if "parts" in item else ""
+        parts = f'<p class="components">{prose(item["parts"], components=True)}</p>' if "parts" in item else ""
         entries.append(f'<div><dt lang="sa-Latn">{wrapped(form, breaks)}</dt>'
                        f'<dd>{parts}<p>{prose(item["gloss"])}</p></dd></div>')
     if remaining or not entries or not p["sense"].strip():
@@ -221,40 +334,39 @@ def row(number, letter, p, notes):
     text = p["iast"]
     points = break_points(text)
     glosses = gloss_list(p, f"{number}{letter}", points)
-    marked = rhythm_line(text, number, letter, points)
-    ending_data = ""
-    if letter == "d":
-        ending = p["ending"]
-        if not ending or not (text == ending or text.endswith(" " + ending)):
-            raise ValueError(f"Stanza ending must start at a word boundary at {number}{letter}")
-        cue = text[:-len(ending)].rstrip()
-        ending_data = (f' data-cue="{esc(cue)}" data-cue-dev="{esc(devanagari(cue))}"'
-                       f' data-ending="{esc(ending)}" data-ending-dev="{esc(devanagari(ending))}"')
-    return f'''<div class="line" id="line-{number}-{letter}" data-letter="{letter}"{ending_data}>
+    rhythm = rhythm_line(text, number, letter)
+    return f'''<div class="line" id="line-{number}-{letter}" data-letter="{letter}">
       <div class="line-original"><details class="unpack"><summary>
         <span class="letter"><span class="sr-only">Word help for pāda </span>{letter}</span><span class="reading">
           {reading(text, points, term=True)}
           <span class="sense">{prose(p["sense"])}</span>
         </span><span class="open-sign" aria-hidden="true"></span></summary>
-        <div class="words">{glosses}
-          <details class="rhythm-help"><summary>Show the rhythm</summary>
-          <p class="metrical" lang="sa-Latn">{marked}</p>
-          <p>Bold gold vowels mark heavy syllables. A syllable with <span lang="sa-Latn">ṃ</span> or <span lang="sa-Latn">ḥ</span> is heavy. The last syllable of each pāda counts as heavy here, even with a short vowel.
-          {'This closing stanza uses the fourteen-syllable Vasantatilakā pattern.' if number == 17 else 'Feel the eight light–heavy pairs.'}</p></details>
-          <a class="js-only" href="#practise/{number}/{letter}">Practise this pāda →</a></div></details>
-      </div><p class="parallel-sense">{prose(p["sense"])}</p>{notes_for(notes, letter)}</div>'''
+        <div class="words">{glosses}</div></details>
+      </div><p class="parallel-sense">{prose(p["sense"])}</p>
+      <div class="line-tools js-only" role="group" aria-label="Pāda {number}{letter}">
+        <button type="button" data-toggle="unpack" aria-expanded="false">Words</button>
+        <button type="button" data-toggle="rhythm-help" aria-expanded="false">Rhythm</button>
+        <a href="#practise/{number}/{letter}">Practise →</a>
+        <button type="button" data-share="{number}/{letter}" aria-label="Link to pāda {number}{letter}"
+                aria-haspopup="dialog" title="Link to this pāda"><svg width="17" height="17" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/>
+        </svg></button>
+      </div>{rhythm}{notes_for(notes, letter)}</div>'''
 
 
 def stanza(number, v):
     rows = "".join(row(number, l, p, v["notes"]) for l, p in zip(LETTERS, v["padas"], strict=True))
     join = (f'<a class="action" href="#join/{number}/d">Join stanzas {number}–{number + 1} →</a>'
             if number < 17 else '<a class="action" href="#join/16/d">Revisit the 16–17 transition →</a>')
-    return f'''<article id="verse-{number}" class="stanza" data-number="{number}">
+    change = ('<p class="change">The metre changes here. Each pāda of <i lang="sa-Latn">Vasantatilakā</i> '
+              'has fourteen syllables and starts with two heavy ones.</p>' if number == 17 else "")
+    return f'''<article id="stanza-{number}" class="stanza" data-number="{number}">
         <p class="rubric">Stanza {number} <span>of 17</span></p>
         <h2 tabindex="-1">{esc(v["title"])}</h2>
-        <div class="padas">{rows}</div>
+        {change}<div class="padas">{rows}</div>
         <div class="interpretation"><h3>Meaning</h3><p>{prose(v["meaning"])}</p></div>
-        <div class="actions js-only"><a class="primary" href="#finish/{number}/d">Finish the stanza →</a>{join}</div>
+        <div class="actions js-only"><a class="primary" href="#stanza/{number}">Recall the whole stanza →</a>{join}</div>
       </article>'''
 
 
@@ -262,28 +374,31 @@ def build():
     verses = json.loads((ROOT / "verses.json").read_text(encoding="utf-8"))
     if len(verses) != 17:
         raise ValueError("The extended edition has 17 stanzas")
-    example = "".join(light + heavy for light, heavy in EXAMPLE_PAIRS)
-    if len(EXAMPLE_PAIRS) != 8 or example != verses[0]["padas"][0]["iast"].replace(" ", ""):
-        raise ValueError("The eight pairs in the header must match pāda 1a")
-    beats = "\n        ".join(
-        f'<li lang="sa-Latn"><span>{esc(light)}</span><span class="heavy">{esc(heavy)}</span></li>'
-        for light, heavy in EXAMPLE_PAIRS)
     words = {w for v in verses for p in v["padas"] for w in p["iast"].split()}
     words.update(w for v in verses for note in v["notes"] for alt in note.get("alternate", []) for w in alt.split())
     if BREAKS.keys() - words:
         raise ValueError(f"Unmatched words in breaks.txt: {BREAKS.keys() - words}")
-    nav = "".join(f'<li><a href="#verse-{i}" data-verse="{i}"><span>{i:02d}</span>{esc(v["title"])}</a></li>'
+    nav = "".join(f'<li><a href="#stanza-{i}" data-verse="{i}"><span>{i:02d}</span>{esc(v["title"])}</a></li>'
                   for i, v in enumerate(verses, 1))
-    fields = dict(styles=styles(), beats=beats,
+    transitions = "".join(
+        f'<li><a href="#join/{i}/d" data-transition="{i}">{i} → {i + 1}</a></li>'
+        for i in range(1, len(verses)))
+    icon = tiruvasi.svg("mono", ident="icon", size=64, decorative=True).replace("currentColor", "#ffce7b")
+    icon = icon.replace(">", '><rect width="240" height="236" rx="44" fill="#1b2420"/>', 1)
+    fields = dict(styles=styles(), beats=example_pairs(UNITS["1a"]),
+                  guide_beats=example_pairs(UNITS["2d"][-8:]), legend=LEGEND,
+                  icon=base64.b64encode(icon.encode()).decode("ascii"),
                   emblem=tiruvasi.svg("bronze", ident="emb", size=240, decorative=True),
                   site=SITE, repo=REPO, share_title=esc(SHARE_TITLE),
                   description=esc(DESCRIPTION), share_alt=esc(SHARE_ALT),
+                  startup=(ROOT / "startup.js").read_text(encoding="utf-8"),
+                  transitions=transitions,
                   script=(ROOT / "practice.js").read_text(encoding="utf-8"),
                   stanzas="".join(stanza(i, v) for i, v in enumerate(verses, 1)),
                   contents=nav, recording=RECORDING, license=LICENSE,
                   sources="".join(f"<li>{link(key)}</li>" for key in SOURCES))
     template = string.Template((ROOT / "template.html").read_text(encoding="utf-8"))
-    return template.substitute(fields)
+    return external_links(template.substitute(fields))
 
 
 if __name__ == "__main__":
@@ -295,6 +410,6 @@ if __name__ == "__main__":
     if args.check:
         if not output.exists() or output.read_text(encoding="utf-8") != page:
             raise SystemExit("Regenerate index.html with python build.py")
-        print("Verified 17 stanzas, 68 padas and the generated page.")
+        print("Verified 17 stanzas, 68 rhythm strips and the generated page.")
     else:
         output.write_text(page, encoding="utf-8", newline="\n")

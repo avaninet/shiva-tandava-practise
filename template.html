@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1b2420">
+<script>$startup</script>
 <meta name="author" content="Avani Meriwether">
 <meta name="description" content="$description">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,$icon">
 <link rel="canonical" href="$site">
 <meta property="og:type" content="website">
 <meta property="og:url" content="$site">
@@ -21,10 +23,11 @@
 <meta name="twitter:description" content="$description">
 <meta name="twitter:image" content="${site}social-preview.jpg">
 <meta name="twitter:image:alt" content="$share_alt">
-<title>Shiva Tandava Stotram · Recitation companion</title>
+<title>$share_title</title>
 <style>$styles</style>
 </head>
 <body class="all-mode">
+<script>companion.startBody()</script>
 <a class="skip" href="#text">Skip to the text</a>
 <header class="mast">
   <div class="cover">
@@ -35,10 +38,10 @@
           <h1>Shiva Tandava Stotram</h1>
           <p class="intro"><span lang="sa-Latn">Śiva</span>’s drum sounds, the <span lang="sa-Latn">Gaṅgā</span> tumbles through his hair, and the dance begins. Learn the hymn’s 17 stanzas one <span lang="sa-Latn">pāda</span> (a quarter of a stanza) at a time, then chant them together.</p>
           <div class="cover-actions">
-            <a class="primary" id="resume" hidden></a>
-            <a class="recording" href="$recording" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg> Listen to the full recitation <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 2h7v7M12 2 4 10"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="primary" id="resume" href="#stanza-1">Start with stanza 1 →</a>
+            <a class="recording" href="$recording"><svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg> Listen to the full recitation <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 2h7v7M12 2 4 10"/></svg></a>
             <button id="about-trigger" type="button" aria-haspopup="dialog" hidden>About the hymn</button>
-            <a id="about-link" href="#about-content">About the hymn</a>
+            <a id="about-link" href="#about-body">About the hymn</a>
           </div>
         </div>
         $emblem
@@ -57,57 +60,81 @@
 </header>
 <nav class="modebar" aria-label="Companion">
   <div class="mode-inner">
-    <a id="reader-tab" class="js-only" href="#verse-1">Reader</a>
+    <a id="reader-tab" class="js-only" href="#verse-1">One stanza</a>
     <a id="all-tab" href="#full-title" aria-current="page">Full hymn</a>
-    <a id="practice-tab" class="js-only" href="#practise/1/a">Practice cards</a>
-    <a class="guide-link" href="#guide-start">Pronunciation &amp; sources</a>
+    <a id="practice-tab" class="js-only" href="#practise/1/a">Practise</a>
+    <a class="guide-link" href="#guide-start">Guide</a>
+    <button type="button" id="display-trigger" hidden aria-label="Display settings" aria-haspopup="dialog"><span class="display-icon" aria-hidden="true"></span><span class="display-label"> Display</span></button>
   </div>
 </nav>
+<script>companion.startNavigation()</script>
+<p id="loading" role="status" hidden>Opening the companion…</p>
+<noscript><p class="no-script">You can read the full hymn and open word meanings, notes and rhythm strips. Enable JavaScript for practice cards, display settings and explanations of individual syllables.</p></noscript>
 <main id="study" tabindex="-1" class="workspace">
   <aside class="index">
     <details id="contents" open>
-      <summary>Stanzas <span class="index-toggle" aria-hidden="true"></span></summary>
-      <nav aria-label="Stanza index"><ol>$contents</ol></nav>
+      <summary><span id="index-label">Stanzas</span> <span class="index-toggle" aria-hidden="true"></span></summary>
+      <nav id="stanza-index" aria-label="Stanza index"><ol>$contents</ol></nav>
+      <nav id="join-index" aria-label="Stanza transitions" hidden><ol>$transitions</ol></nav>
     </details>
   </aside>
   <div class="page" id="text" tabindex="-1">
     <p id="route-message" role="status" tabindex="-1" hidden></p>
     <div id="reader">
       <div class="full-intro"><h2 id="full-title" tabindex="-1">Full hymn</h2>
-        <p>Read the Sanskrit and English side by side. Open a <span lang="sa-Latn">pāda</span> to follow its words and compounds in recitation order.</p></div>
-      <p class="instruction">Open a <span lang="sa-Latn">pāda</span> to see how each word or phrase contributes to its meaning.</p>
+        <p>Read all 17 stanzas together. Open any pāda to explore its words.</p>
+        <a class="js-only action" href="#recite/1">Recite the full hymn from memory →</a>
+      </div>
+      <div id="reader-tools" class="js-only" role="group" aria-label="Reading aids">
+        <span id="reader-scope"></span>
+        <button type="button" data-bulk="unpack">Expand all words</button>
+        <button type="button" data-bulk="rhythm-help">Expand all rhythm strips</button>
+      </div>
       $stanzas
     </div>
-    <section id="practice" hidden aria-label="Practice cards">
+    <section id="practice" hidden aria-label="Memorisation practice">
       <div class="practice-tools">
         <nav class="exercise-switch" aria-label="Choose an exercise">
           <a data-exercise="practise" href="#practise/1/a">Next <span lang="sa-Latn">pāda</span></a>
-          <a data-exercise="finish" href="#finish/1/d">Finish the stanza</a>
+          <a data-exercise="stanza" href="#stanza/1">Whole stanza</a>
           <a data-exercise="join" href="#join/1/d">Join stanzas</a>
+          <a data-exercise="recite" href="#recite/1">Full recitation</a>
         </nav>
-        <details id="card-options">
-          <summary>Card display</summary>
-          <div class="display-options">
-            <label>Script
-              <select id="card-script">
-                <option value="both">Devanagari and IAST</option>
-                <option value="dev">Devanagari only</option>
-                <option value="roman">IAST only</option>
-              </select>
-            </label>
-            <label><input type="checkbox" id="english-cue" checked> Show English cues</label>
-          </div>
-        </details>
       </div>
       <article class="practice-card">
         <p id="card-position" class="rubric"></p>
-        <h2 id="card-title" tabindex="-1"></h2>
+        <h2 id="card-title" tabindex="-1">Practice</h2>
         <p id="card-task"></p>
-        <div id="cue"></div>
-        <details id="answer"><summary aria-keyshortcuts="Space">Reveal answer</summary><div id="answer-body"></div></details>
-        <div class="actions"><a id="context" class="action" href="#verse-1">Read in context →</a></div>
+        <nav id="checkpoints" aria-label="Choose a stanza to check" hidden></nav>
+        <div id="recall">
+          <div id="cue"></div>
+          <div id="hints">
+            <div id="hint-targets" role="group" aria-label="Choose a pāda for a hint"></div>
+            <div class="hint-tools">
+              <button type="button" id="next-hint" aria-controls="hint-body" aria-keyshortcuts="H">Show rhythm</button>
+              <button type="button" id="clear-hints" hidden>Clear hints</button>
+            </div>
+            <div id="hint-body" hidden>
+              <div id="weight-hint">
+                <div class="hint-head"><span id="hint-stage" role="status"></span>$legend</div>
+                <div class="hint-grid"></div>
+              </div>
+              <div id="hint-text" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </div>
+          <details id="answer"><summary aria-keyshortcuts="Space">Reveal answer</summary><div id="answer-body"></div></details>
+          <div class="actions">
+            <a id="context" class="action" href="#verse-1">Read in context →</a>
+            <a id="context-next" class="action" hidden></a>
+            <a id="finish-run" class="action" href="#recite/done" hidden>Finish recitation →</a>
+          </div>
+        </div>
+        <div class="actions" id="run-complete" hidden>
+          <a href="#recite/1" class="primary">Recite again →</a>
+          <a href="#all">Read the full hymn</a>
+        </div>
       </article>
-      <p class="shortcuts">Space to reveal or hide the answer · ← and → to change cards</p>
+      <p class="shortcuts" id="practice-keys">H for a hint · Space to reveal · ← and → to move</p>
     </section>
     <nav id="paging" class="paging js-only" aria-label="Move through the hymn">
       <a id="previous" href="#verse-1">← Previous</a>
@@ -117,14 +144,69 @@
     </nav>
   </div>
 </main>
+<dialog id="display-dialog" aria-labelledby="display-title">
+  <div class="dialog-sheet">
+    <form method="dialog"><button class="close-about" type="submit">Done</button></form>
+    <h2 id="display-title">Display</h2>
+    <div class="display-options">
+      <label>Script
+        <select id="card-script">
+          <option value="both">Devanagari and IAST</option>
+          <option value="dev">Devanagari only</option>
+          <option value="roman">IAST only</option>
+        </select>
+      </label>
+      <label>Text size
+        <select id="size">
+          <option value="small">Smaller</option>
+          <option value="normal" selected>Standard</option>
+          <option value="large">Larger</option>
+        </select>
+      </label>
+      <label>Theme
+        <select id="theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="system">System</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="translations" checked> English translations when reading</label>
+      <label><input type="checkbox" id="english-cue" checked> English cues on practice cards</label>
+      <label><input type="checkbox" id="strips"> Open rhythm strips by default</label>
+      <p>This opens all rhythm strips when reading. On practice cards, the strip appears with the answer.</p>
+      <p>Printing always includes the complete hymn in both scripts with English, regardless of these settings.</p>
+      <button id="reset-start" class="quiet" type="button" aria-controls="reset-confirm" aria-expanded="false">Reset saved preferences and reading position</button>
+      <div id="reset-confirm" hidden>
+        <p>Restore the default display and clear your saved place on this device? Your current page will stay open.</p>
+        <button type="button" id="reset-cancel" class="close-about">Cancel</button>
+        <button type="button" id="reset-apply" class="primary">Reset</button>
+      </div>
+      <span id="reset-status" role="status"></span>
+    </div>
+  </div>
+</dialog>
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <div class="dialog-sheet">
+    <form method="dialog"><button class="close-about" type="submit">Done</button></form>
+    <h2 id="share-title">Link to this pāda</h2>
+    <p>Choose what opens on the published site.</p>
+    <div class="share-options">
+      <button id="share-words" type="button" aria-pressed="true">Words</button>
+      <button id="share-rhythm" type="button" aria-pressed="false">Rhythm</button>
+    </div>
+    <input type="text" id="share-url" aria-label="Link to the published site" readonly>
+    <button id="copy-link" class="primary" type="button">Copy link</button>
+    <span id="copy-status" role="status"></span>
+  </div>
+</dialog>
 <footer class="footer">
   <div class="guide">
     <details id="about-info"><summary>About the hymn</summary>
-      <div id="about-content" class="about-copy">
+      <div id="about-body" class="about-copy">
         <h2 id="about-title" tabindex="-1">About the hymn</h2>
         <p class="about-lede"><i lang="sa-Latn">Śiva Tāṇḍava Stotram</i> is a Sanskrit hymn of praise to <span lang="sa-Latn">Śiva</span> in the midst of his fierce dance. Listen to the syllables <i lang="sa-Latn">ḍamaḍ ḍamaḍ</i> in the first stanza. They echo his hand drum just before the singer asks <span lang="sa-Latn">Śiva</span> for a blessing.</p>
         <h3>Rāvaṇa’s song</h3>
-        <p>Tradition gives the hymn to <i lang="sa-Latn">Rāvaṇa</i>, the ten-headed king of <i lang="sa-Latn">Laṅkā</i>. The closing stanza calls it the song of “the ten-mouthed one.”</p>
+        <p>Tradition gives the hymn to <i lang="sa-Latn">Rāvaṇa</i>, the ten-headed king of <i lang="sa-Latn">Laṅkā</i>. The closing stanza calls it the song of “the ten-faced one.”</p>
         <h3>Why do the stanza numbers differ?</h3>
         <p>The 1904 Bombay printing of the anthology <i lang="sa-Latn">Bṛhatstotraratnākara</i> has fourteen stanzas. It starts with the swirling river in stanza 2 here, omitting the opening drum stanza. The 1953 printing of the same anthology also starts with the river.</p>
         <p>A widely recited fifteen-stanza version moves straight from the riverbank prayer in stanza 13 to the two closing stanzas about recitation. This edition includes two more stanzas at that point, one about jasmine and one about a wedding song.</p>
@@ -135,7 +217,7 @@
         <p class="about-sources"><a href="https://sa.wikisource.org/wiki/Special:PermanentLink/418608">17-stanza text</a> · <a href="https://www.scriptle.org/t/shiva-tandava-stotram">1904 printing and shorter versions</a> · <a href="https://sa.wikisource.org/wiki/Special:PermanentLink/320023">1953 printing</a> · <a href="https://sanskritdocuments.org/doc_shiva/shivtAND.html">Text and metre</a></p>
       </div>
     </details>
-    <details id="guide" open><summary>Pronunciation &amp; sources</summary>
+    <details id="guide-panel" open><summary>Pronunciation &amp; sources</summary>
       <div class="guide-copy">
         <h2 id="guide-start" tabindex="-1">Reciting the Sanskrit</h2>
         <p>The Roman line uses IAST, a letter-by-letter guide to the Devanagari. Keep the joined form when chanting. Each entry in the word help begins with the sounds as you recite them. A plus sign separates the underlying words of a compound or words joined in speech. The same word can sound different on its own.</p>
@@ -165,34 +247,46 @@
           <li>15b <span lang="sa-Latn">jana + avahūta <strong>→ janāvahūta</strong></span></li>
           <li>16c <span lang="sa-Latn">na + anyathā <strong>→ nānyathā</strong></span></li>
         </ul>
+        <div class="practice-guide js-only">
+          <h3>Practising from memory</h3>
+          <p>Start with <a href="#practise/1/a">one pāda</a>. Once you know all four, try the <a href="#stanza/1">whole stanza</a>. To <a href="#join/1/d">join stanzas</a>, read pāda c and supply d and the next a without stopping.</p>
+          <p>For <a href="#recite/1">full recitation</a>, chant through all 17 stanzas with the text hidden. You can leave the screen alone until you finish. If you lose your place, choose a stanza number and a pāda for help.</p>
+          <p>Press H for progressively stronger hints. On a longer passage, use the number keys 1–4 to choose a pāda in order. Space reveals or hides the answer. Escape clears hints or hides the answer. Use the left and right arrows to move between cards or stanzas. Inside a rhythm strip, the arrows move between syllables.</p>
+        </div>
         <h3>Finding the rhythm</h3>
-        <p>Stanzas 1–16 use <i lang="sa-Latn">Pañcacāmara</i>, with eight light–heavy pairs to a <span lang="sa-Latn">pāda</span>. A long vowel makes a syllable heavy. A short vowel can also belong to a heavy syllable. Try the last four pairs of 2d, <i lang="sa-Latn">ratiḥ pratikṣaṇaṃ mama</i> (“my delight at every moment”). As in “Show the rhythm,” bold gold vowels mark heavy syllables.</p>
-        <div class="rhythm" lang="sa-Latn"><span>ra–t<b>i</b>ḥ</span><span>pra–t<b>i</b></span><span>kṣa–ṇ<b>a</b>ṃ</span><span>ma–m<b>a</b></span></div>
+        <p>Open Rhythm below any pāda. A short dash means light (<i lang="sa-Latn">laghu</i>) and a broad bar means heavy (<i lang="sa-Latn">guru</i>). Select a syllable to find out why. Use the arrow keys to move along the strip.</p>
+        <p>A short vowel before two or more consonant sounds counts as heavy, even across words. In 1a, the first <i lang="sa-Latn">la</i> is heavy because two <i lang="sa-Latn">j</i> sounds follow. We keep <i lang="sa-Latn">jja</i> together to match <span lang="sa">ज्ज</span>. In 11c, <i lang="sa-Latn">ddh</i> counts as two sounds, <i lang="sa-Latn">d</i> and <i lang="sa-Latn">dh</i>. The spaces between groups help you follow the metre. Keep reciting through them.</p>
+        <p>Stanzas 1–16 use <i lang="sa-Latn">Pañcacāmara</i>, with eight light–heavy pairs to a <span lang="sa-Latn">pāda</span>. A long vowel makes a syllable heavy. A short vowel can also belong to a heavy syllable. Try the last four pairs of 2d, <i lang="sa-Latn">ratiḥ pratikṣaṇaṃ mama</i> (“my delight at every moment”).</p>
+        <ol class="beats guide-beats" role="list" aria-label="Last four light–heavy pairs of pāda 2d">
+          $guide_beats
+        </ol>
         <p>The <i lang="sa-Latn">ḥ</i> makes <i lang="sa-Latn">tiḥ</i> heavy. The next <i lang="sa-Latn">ti</i> is heavy before the consonant cluster <i lang="sa-Latn">kṣ</i>. The nasal <i lang="sa-Latn">ṃ</i> makes <i lang="sa-Latn">ṇaṃ</i> heavy.</p>
-        <p>Listen to the two syllables of <i lang="sa-Latn">mama</i>. Both vowels stay short, yet the second <i lang="sa-Latn">ma</i> counts as heavy because it ends the <span lang="sa-Latn">pāda</span>. This rule also applies in stanza 17, where the metre shifts to <i lang="sa-Latn">Vasantatilakā</i> with fourteen syllables per <span lang="sa-Latn">pāda</span>.</p>
+        <p>Listen to the two syllables of <i lang="sa-Latn">mama</i>. Both vowels stay short, yet the second <i lang="sa-Latn">ma</i> counts as heavy because it ends the <span lang="sa-Latn">pāda</span>. In continuous recitation, a cluster at the start of the next pāda can also make a syllable heavy. For example, <i lang="sa-Latn">la</i> at the end of 11c comes before <i lang="sa-Latn">dh</i> and <i lang="sa-Latn">v</i> in 11d. Stanza 17 shifts to <i lang="sa-Latn">Vasantatilakā</i> with fourteen syllables per <span lang="sa-Latn">pāda</span>.</p>
         <h2>About this practice edition</h2>
         <p>This edition adapts the 17-stanza Wikisource text. Each stanza has four metrical quarters, called <i lang="sa-Latn">pādas</i> and labelled a–d. For example, 9b means the second <span lang="sa-Latn">pāda</span> of stanza 9. An ellipsis in the English carries a thought across the break.</p>
         <p>The practice text regularises some spellings and adds IAST. The notes identify other readings. “<span lang="sa-Latn">Ratnākara</span>” refers to the 1953 printing of the anthology <i lang="sa-Latn">Bṛhatstotraratnākara</i>. Its 1904 Bombay printing also begins with this edition’s second stanza.</p>
-        <p>The <a href="$recording" target="_blank" rel="noopener">full recitation by Anubhav Mishra and Abhishek Prajapati</a> follows the same 17 stanzas. Open <strong>Recording lyrics differ</strong> beside a <span lang="sa-Latn">pāda</span> to compare this edition with the wording printed below the video. These notes cover selected differences. The printed lyrics contain apparent typing errors and may differ from what you hear.</p>
+        <p>The <a href="$recording">full recitation by Anubhav Mishra and Abhishek Prajapati</a> follows the same 17 stanzas. Open <strong>Recording lyrics differ</strong> beside a <span lang="sa-Latn">pāda</span> to compare this edition with the wording printed below the video. These notes cover selected differences. The printed lyrics contain apparent typing errors and may differ from what you hear.</p>
         <p>The archived 16-stanza Wikisource text is a separate version. It omits the wedding stanza and supplies the reading in 13c. On Sanskrit Documents, Dr Sarasvati Mohan and her students are credited for the first fifteen stanzas of the shorter text. The two additional stanzas appear in an appendix.</p>
         <h3>Credits and reuse</h3>
         <p>Avani Meriwether prepared this companion with AI assistance. The Sanskrit adapts the work of <a href="https://sa.wikisource.org/wiki/Special:PermanentLink/418608">Sanskrit Wikisource contributors</a>. The study edition, including the IAST, English translations, word explanations and notes, is shared under <a href="$license">CC BY-SA 4.0</a>. You may share and adapt it. Credit the edition and its sources, link to the licence, note any changes and share adaptations on the same terms.</p>
         <p>The app code uses <a href="https://opensource.org/license/0bsd">0BSD</a>. The header emblem and social preview are dedicated under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Tiro Devanagari Sanskrit is distributed under the SIL Open Font License 1.1. The linked recording is credited to Nothing but Shiva and Aadi Shakti Entertainment.</p>
         <p>These terms cover only rights the project can grant. No ownership is claimed over the traditional hymn or works by others. The recording and cited works retain their own terms. See the <a href="$repo/blob/main/LICENSE.md">licences and suggested credit</a>.</p>
-        <h3>Texts, commentaries and sound guide</h3><ul class="source-list">$sources</ul>
+        <h3>Texts, commentaries and sound guide</h3>
+        <p>External links open in a new tab so you can keep your place here.</p>
+        <ul class="source-list">$sources</ul>
       </div>
     </details>
     <div class="colophon">
       <span>App by <a href="mailto:avani@avaninet.com">Avani Meriwether</a></span>
-      <span>Last updated <time datetime="2026-12-09">Dec 9, 2026</time></span>
+      <span>Last updated <time datetime="2026-12-09">9 December 2026</time></span>
       <a href="$repo">GitHub</a>
       <a href="$repo/blob/main/LICENSE.md">Credits &amp; licences</a>
     </div>
   </div>
 </footer>
-<p class="print-credit">Shiva Tandava Stotram · Study edition prepared by Avani Meriwether with AI assistance · Dec 9, 2026<br>Sanskrit adapted from Sanskrit Wikisource contributors · sa.wikisource.org/wiki/Special:PermanentLink/418608<br>Study edition including English · CC BY-SA 4.0 · creativecommons.org/licenses/by-sa/4.0/ · avaninet.github.io/shiva-tandava-practise/</p>
+<p class="print-credit">Shiva Tandava Stotram · Study edition prepared by Avani Meriwether with AI assistance · 9 December 2026<br>Sanskrit adapted from Sanskrit Wikisource contributors · sa.wikisource.org/wiki/Special:PermanentLink/418608<br>Study edition including English · CC BY-SA 4.0 · creativecommons.org/licenses/by-sa/4.0/ · avaninet.github.io/shiva-tandava-practise/</p>
 <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-sheet">
-  <form method="dialog"><button class="close-about" aria-label="Close About">Close <span aria-hidden="true">×</span></button></form>
+  <form method="dialog"><button type="submit" class="close-about" aria-label="Close About">Close <span aria-hidden="true">×</span></button></form>
 </div></dialog>
 <script>$script</script>
 </body></html>

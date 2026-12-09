@@ -612,7 +612,7 @@
       {
         "pada": "d",
         "title": "Alternate prayer",
-        "body": "Here the singer invokes the matted head of the great skull-bearer. The 17-stanza Wikisource text has mahaḥ kapāli sampade sarijjaṭālam astu naḥ, bringing in his radiance and the river in his locks. These are different transmitted endings.",
+        "body": "Here the singer invokes the matted head of the great skull-bearer. The 17-stanza Wikisource text has mahaḥ kapāli sampade sarijjaṭālamastu naḥ, bringing in his radiance and the river in his locks. These are different transmitted endings.",
         "sources": [
           "ratna",
           "base"
@@ -1294,7 +1294,7 @@
       {
         "pada": "d",
         "title": "Two ways to ask",
-        "body": "This edition shares the Ratnākara reading samaṃ pravartayan manaḥ, “directing my mind equally,” with the printed lyrics. The 17-stanza Wikisource text asks samapravṛttikaḥ kadā sadāśivaṃ bhajāmy aham, “When shall I, even-handed toward all of these, worship Sadāśiva?”",
+        "body": "This edition shares the Ratnākara reading samaṃ pravartayan manaḥ, “directing my mind equally,” with the printed lyrics. The 17-stanza Wikisource text asks samapravṛttikaḥ kadā sadāśivaṃ bhajāmyaham, “When shall I, even-handed toward all of these, worship Sadāśiva?”",
         "sources": [
           "recording",
           "ratna",
@@ -1795,16 +1795,17 @@
       {
         "pada": "c",
         "title": "Two ways to hear the address",
-        "body": "Hara is a name of Śiva. Mohan and her students understand hare gurau as “in Hara, the teacher.” OpenSadhaka’s commentary on stanza 14 of the shorter text takes Hara and the guru as two objects of devotion.",
+        "body": "Hara is a name of Śiva. Mohan and her students understand hare gurau as “in Hara, the teacher.” OpenSadhaka’s translation of stanza 14 in the shorter edition names both Hara and the guru. Its commentary describes devotion to them as a single path.",
         "sources": [
-          "mohan"
+          "mohan",
+          "opensadhaka"
         ]
       }
     ]
   },
   {
     "title": "At the close of worship",
-    "meaning": "At twilight, as worship ends, someone recites the ten-headed Rāvaṇa’s song in praise of Śambhu. To that devotee Śambhu grants enduring, kindly fortune, pictured with chariots, elephants and horses.",
+    "meaning": "At twilight, as worship ends, someone recites ten-faced Rāvaṇa’s song in praise of Śambhu. To that devotee Śambhu grants enduring, kindly fortune, pictured with chariots, elephants and horses.",
     "padas": [
       {
         "iast": "pūjāvasānasamaye daśavaktragītaṃ",
