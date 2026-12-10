@@ -16,7 +16,7 @@ SITE = "https://avaninet.github.io/shiva-tandava-practise/"
 REPO = "https://github.com/avaninet/shiva-tandava-practise"
 SHARE_TITLE = "Shiva Tandava Stotram · A recitation companion"
 DESCRIPTION = ("Read all 17 stanzas in Devanagari and IAST with line-by-line English. "
-               "Unpack Sanskrit compounds, follow the rhythm and practise from memory.")
+               "Explore the rhythm, practise from memory and review the cards you marked Again.")
 SHARE_ALT = ("Shiva Tandava Stotram — A recitation companion. A bronze ring of flames "
              "on a plinth, around a hand drum and a young crescent moon.")
 LETTERS = "abcd"
@@ -150,7 +150,7 @@ def wrapped(text, points):
     return "<wbr>".join(esc(text[a:b]) for a, b in zip([0, *points], [*points, len(text)]))
 
 
-def reading(text, points, *, term=False):
+def reading(text, points):
     # A word-final consonant can share an akṣara with the next word. Keep the
     # entire conjunct and vowel sign together when mapping a Roman break.
     dev = devanagari(text)
@@ -162,9 +162,8 @@ def reading(text, points, *, term=False):
         if not prefix or not dev.startswith(prefix):
             raise ValueError(f"Unsafe Devanagari break in {text}")
         dev_points.append(len(prefix))
-    roman = "roman term" if term else "roman"
     return (f'<span class="dev" lang="sa">{wrapped(dev, dev_points)}</span>'
-            f'<span class="{roman}" lang="sa-Latn">{wrapped(text, points)}</span>')
+            f'<span class="roman" lang="sa-Latn">{wrapped(text, points)}</span>')
 
 
 def read_units(path):
@@ -335,24 +334,24 @@ def row(number, letter, p, notes):
     points = break_points(text)
     glosses = gloss_list(p, f"{number}{letter}", points)
     rhythm = rhythm_line(text, number, letter)
+    note_html = notes_for(notes, letter)
+    more_class = "more-help" if note_html else "more-help without-notes"
     return f'''<div class="line" id="line-{number}-{letter}" data-letter="{letter}">
-      <div class="line-original"><details class="unpack"><summary>
-        <span class="letter"><span class="sr-only">Word help for pāda </span>{letter}</span><span class="reading">
-          {reading(text, points, term=True)}
-          <span class="sense">{prose(p["sense"])}</span>
-        </span><span class="open-sign" aria-hidden="true"></span></summary>
-        <div class="words">{glosses}</div></details>
+      <div class="line-original">
+        <span class="letter"><span class="sr-only">Pāda </span>{letter}</span>
+        <div class="reading">{reading(text, points)}<span class="sense">{prose(p["sense"])}</span></div>
       </div><p class="parallel-sense">{prose(p["sense"])}</p>
       <div class="line-tools js-only" role="group" aria-label="Pāda {number}{letter}">
         <button type="button" data-toggle="unpack" aria-expanded="false">Words</button>
         <button type="button" data-toggle="rhythm-help" aria-expanded="false">Rhythm</button>
-        <a href="#practise/{number}/{letter}">Practise →</a>
-        <button type="button" data-share="{number}/{letter}" aria-label="Link to pāda {number}{letter}"
-                aria-haspopup="dialog" title="Link to this pāda"><svg width="17" height="17" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/>
-        </svg></button>
-      </div>{rhythm}{notes_for(notes, letter)}</div>'''
+        <a class="single-practice" href="#practise/{number}/{letter}" aria-label="Practise pāda {number}{letter}">Practise</a>
+        <button type="button" data-toggle="more-help" aria-label="More for pāda {number}{letter}" aria-expanded="false">More</button>
+      </div>
+      <details class="unpack"><summary>Words · {number}{letter}</summary><div class="words">{glosses}</div></details>
+      {rhythm}<details class="{more_class}"><summary>Notes · {number}{letter}</summary>
+        <div class="pada-actions js-only"><a class="full-practice" href="#practise/{number}/{letter}">Practise this pāda →</a>
+          <button type="button" data-share="{number}/{letter}" aria-haspopup="dialog">Share a link</button></div>
+        {note_html}</details></div>'''
 
 
 def stanza(number, v):

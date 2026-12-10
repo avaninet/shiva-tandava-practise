@@ -81,12 +81,11 @@
   <div class="page" id="text" tabindex="-1">
     <p id="route-message" role="status" tabindex="-1" hidden></p>
     <div id="reader">
-      <div class="full-intro"><h2 id="full-title" tabindex="-1">Full hymn</h2>
-        <p>Read all 17 stanzas together. Open any pāda to explore its words.</p>
+      <div class="full-intro"><h2 id="full-title" tabindex="-1">All 17 stanzas</h2>
+        <p>Choose Words below a pāda to explore its compounds.</p>
         <a class="js-only action" href="#recite/1">Recite the full hymn from memory →</a>
       </div>
       <div id="reader-tools" class="js-only" role="group" aria-label="Reading aids">
-        <span id="reader-scope"></span>
         <button type="button" data-bulk="unpack">Expand all words</button>
         <button type="button" data-bulk="rhythm-help">Expand all rhythm strips</button>
       </div>
@@ -101,6 +100,8 @@
           <a data-exercise="recite" href="#recite/1">Full recitation</a>
         </nav>
       </div>
+      <div class="progress-entry"><button type="button" id="progress-open" aria-haspopup="dialog">Practice progress</button>
+        <span id="session-label" hidden></span></div>
       <article class="practice-card">
         <p id="card-position" class="rubric"></p>
         <h2 id="card-title" tabindex="-1">Practice</h2>
@@ -122,7 +123,14 @@
               <div id="hint-text" aria-live="polite" aria-atomic="true"></div>
             </div>
           </div>
-          <details id="answer"><summary aria-keyshortcuts="Space">Reveal answer</summary><div id="answer-body"></div></details>
+          <details id="answer"><summary aria-keyshortcuts="Space">Reveal answer</summary><div id="answer-body"></div>
+            <div id="rating-panel" role="group" aria-labelledby="rating-label">
+              <span id="rating-label"></span>
+              <div class="rating-buttons"><button type="button" id="mark-got" aria-keyshortcuts="G" aria-pressed="false">Got it</button>
+                <button type="button" id="mark-again" aria-keyshortcuts="A" aria-pressed="false">Again</button></div>
+              <span id="rating-status" role="status"></span>
+            </div>
+          </details>
           <div class="actions">
             <a id="context" class="action" href="#verse-1">Read in context →</a>
             <a id="context-next" class="action" hidden></a>
@@ -141,9 +149,35 @@
       <span id="place"></span>
       <button id="mobile-answer" type="button" class="primary" aria-controls="answer-body" aria-expanded="false" aria-keyshortcuts="Space">Reveal answer</button>
       <a id="next" href="#verse-2">Next →</a>
+      <button id="finish-review" type="button" hidden>Finish review</button>
     </nav>
   </div>
 </main>
+<dialog id="progress-dialog" aria-labelledby="progress-title">
+  <div class="dialog-sheet">
+    <form method="dialog"><button class="close-about" type="submit">Done</button></form>
+    <h2 id="progress-title">Practice progress</h2>
+    <p id="review-recap" hidden></p>
+    <p id="progress-intro">Reveal an answer, then mark how it went. You can change a rating whenever you practise.</p>
+    <table class="progress-table">
+      <thead><tr><th scope="col">Exercise</th><th scope="col">Got it</th><th scope="col">Again</th><th scope="col">Unrated</th></tr></thead>
+      <tbody id="progress-counts"></tbody>
+    </table>
+    <div class="review-actions"><button type="button" class="primary" id="review-again" hidden disabled>Review Again</button>
+      <button type="button" class="primary" id="shuffle-padas">Shuffle all 68 pādas</button></div>
+    <details id="again-list" hidden><summary>Cards marked Again</summary><ul id="again-cards"></ul></details>
+    <p id="progress-storage"></p>
+    <button type="button" class="quiet" id="clear-ratings" aria-expanded="false" aria-controls="clear-ratings-confirm" hidden>Clear ratings</button>
+    <div id="clear-ratings-confirm" hidden>
+      <p>Clear all Got it and Again ratings for this companion in this browser? Your reading position and display settings are kept.</p>
+      <div class="review-actions">
+        <button type="button" class="quiet" id="keep-ratings">Keep ratings</button>
+        <button type="button" class="quiet" id="confirm-clear">Clear all ratings</button>
+      </div>
+    </div>
+    <span id="clear-ratings-status" role="status"></span>
+  </div>
+</dialog>
 <dialog id="display-dialog" aria-labelledby="display-title">
   <div class="dialog-sheet">
     <form method="dialog"><button class="close-about" type="submit">Done</button></form>
@@ -177,7 +211,7 @@
       <p>Printing always includes the complete hymn in both scripts with English, regardless of these settings.</p>
       <button id="reset-start" class="quiet" type="button" aria-controls="reset-confirm" aria-expanded="false">Reset saved preferences and reading position</button>
       <div id="reset-confirm" hidden>
-        <p>Restore the default display and clear your saved place on this device? Your current page will stay open.</p>
+        <p>Restore the default display and clear your saved place on this device? Your practice ratings are kept. You can clear them in Practice progress.</p>
         <button type="button" id="reset-cancel" class="close-about">Cancel</button>
         <button type="button" id="reset-apply" class="primary">Reset</button>
       </div>
@@ -213,7 +247,7 @@
         <h3>Listen for the change of step</h3>
         <p>Each stanza has four metrical quarters, or <i lang="sa-Latn">pādas</i>. In stanzas 1–16 the metre is <i lang="sa-Latn">Pañcacāmara</i>. Each <span lang="sa-Latn">pāda</span> has eight light–heavy pairs. Try saying the four pairs <i lang="sa-Latn">ta–no · tu–naḥ · śi–vaḥ · śi–vam</i> at the end of stanza 1. The last stanza shifts to <i lang="sa-Latn">Vasantatilakā</i>, with fourteen syllables per <span lang="sa-Latn">pāda</span>.</p>
         <h3>Joining the words</h3>
-        <p>Read the Roman line beneath the Sanskrit for pronunciation. Tap a <span lang="sa-Latn">pāda</span> to follow its words and compounds in order, then say the joined form aloud. Some compounds continue into the next <span lang="sa-Latn">pāda</span>. Carry the sound across the break and let the English translation help you follow the image.</p>
+        <p>Read the Roman line beneath the Sanskrit for pronunciation. Choose <strong>Words</strong> below a <span lang="sa-Latn">pāda</span> to follow its words and compounds in order, then say the joined form aloud. Some compounds continue into the next <span lang="sa-Latn">pāda</span>. Carry the sound across the break and let the English translation help you follow the image.</p>
         <p class="about-sources"><a href="https://sa.wikisource.org/wiki/Special:PermanentLink/418608">17-stanza text</a> · <a href="https://www.scriptle.org/t/shiva-tandava-stotram">1904 printing and shorter versions</a> · <a href="https://sa.wikisource.org/wiki/Special:PermanentLink/320023">1953 printing</a> · <a href="https://sanskritdocuments.org/doc_shiva/shivtAND.html">Text and metre</a></p>
       </div>
     </details>
@@ -251,6 +285,8 @@
           <h3>Practising from memory</h3>
           <p>Start with <a href="#practise/1/a">one pāda</a>. Once you know all four, try the <a href="#stanza/1">whole stanza</a>. To <a href="#join/1/d">join stanzas</a>, read pāda c and supply d and the next a without stopping.</p>
           <p>For <a href="#recite/1">full recitation</a>, chant through all 17 stanzas with the text hidden. You can leave the screen alone until you finish. If you lose your place, choose a stanza number and a pāda for help.</p>
+          <p>After revealing an answer, choose <strong>Got it</strong> (G) or <strong>Again</strong> (A). Open <strong>Practice progress</strong> to review your Again cards or shuffle the 68 pādas. A full-recitation checkpoint shares its rating with the corresponding whole stanza.</p>
+          <p>Choose <strong>Finish review</strong> on the last card to see how many cards you reviewed and how many moved to Got it. To start over, open <strong>Practice progress</strong> and choose <strong>Clear ratings</strong>. Your reading position and display settings are kept.</p>
           <p>Press H for progressively stronger hints. On a longer passage, use the number keys 1–4 to choose a pāda in order. Space reveals or hides the answer. Escape clears hints or hides the answer. Use the left and right arrows to move between cards or stanzas. Inside a rhythm strip, the arrows move between syllables.</p>
         </div>
         <h3>Finding the rhythm</h3>
@@ -265,7 +301,7 @@
         <h2>About this practice edition</h2>
         <p>This edition adapts the 17-stanza Wikisource text. Each stanza has four metrical quarters, called <i lang="sa-Latn">pādas</i> and labelled a–d. For example, 9b means the second <span lang="sa-Latn">pāda</span> of stanza 9. An ellipsis in the English carries a thought across the break.</p>
         <p>The practice text regularises some spellings and adds IAST. The notes identify other readings. “<span lang="sa-Latn">Ratnākara</span>” refers to the 1953 printing of the anthology <i lang="sa-Latn">Bṛhatstotraratnākara</i>. Its 1904 Bombay printing also begins with this edition’s second stanza.</p>
-        <p>The <a href="$recording">full recitation by Anubhav Mishra and Abhishek Prajapati</a> follows the same 17 stanzas. Open <strong>Recording lyrics differ</strong> beside a <span lang="sa-Latn">pāda</span> to compare this edition with the wording printed below the video. These notes cover selected differences. The printed lyrics contain apparent typing errors and may differ from what you hear.</p>
+        <p>The <a href="$recording">full recitation by Anubhav Mishra and Abhishek Prajapati</a> follows the same 17 stanzas. Open <strong>More</strong> and look for <strong>Recording lyrics differ</strong> (under Notes when reading without JavaScript) to compare this edition with the wording printed below the video. These notes cover selected differences. The printed lyrics contain apparent typing errors and may differ from what you hear.</p>
         <p>The archived 16-stanza Wikisource text is a separate version. It omits the wedding stanza and supplies the reading in 13c. On Sanskrit Documents, Dr Sarasvati Mohan and her students are credited for the first fifteen stanzas of the shorter text. The two additional stanzas appear in an appendix.</p>
         <h3>Credits and reuse</h3>
         <p>Avani Meriwether prepared this companion with AI assistance. The Sanskrit adapts the work of <a href="https://sa.wikisource.org/wiki/Special:PermanentLink/418608">Sanskrit Wikisource contributors</a>. The study edition, including the IAST, English translations, word explanations and notes, is shared under <a href="$license">CC BY-SA 4.0</a>. You may share and adapt it. Credit the edition and its sources, link to the licence, note any changes and share adaptations on the same terms.</p>

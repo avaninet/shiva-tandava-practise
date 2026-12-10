@@ -13,11 +13,17 @@ class Reader(HTMLParser):
         self.references = set()
         self.share = []
         self.anchor = None
+        self.in_summary = False
+        self.interactive_lines = []
         self.feed(page)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        if tag == "summary":
+            self.in_summary = True
+        if self.in_summary and "class" in attr and {"dev", "roman"} & set(attr["class"].split()):
+            self.interactive_lines.append(attr)
         if "id" in attr:
             key = attr["id"]
             if key in self.ids:
@@ -32,6 +38,8 @@ class Reader(HTMLParser):
             self.share.append(attr["data-share"])
 
     def handle_endtag(self, tag):
+        if tag == "summary":
+            self.in_summary = False
         if tag == "a":
             self.anchor = None
 
@@ -83,6 +91,21 @@ class ReaderTests(unittest.TestCase):
                 self.assertIn("noopener", attrs.get("rel", "").split())
                 self.assertEqual("".join(label).count("(opens in a new tab)"), 1)
         self.assertEqual(urls.count(build.SOURCES["opensadhaka"][1]), 2)
+
+    def test_selectable_lines_and_reader_controls(self):
+        self.assertFalse(self.reader.interactive_lines)
+        for panel in ("unpack", "rhythm-help", "more-help"):
+            self.assertEqual(self.page.count(f'<button type="button" data-toggle="{panel}"'), 68)
+        self.assertNotIn("reader-scope", self.reader.ids)
+        self.assertNotIn('<span class="open-sign"', self.page)
+
+    def test_practice_links_and_rating_shortcuts(self):
+        targets = [f"#practise/{n}/{letter}" for n in range(1, 18) for letter in "abcd"]
+        for view in ("single-practice", "full-practice"):
+            self.assertEqual([attrs["href"] for attrs, _ in self.reader.links
+                              if view in attrs.get("class", "").split()], targets)
+        for button, key in (("mark-got", "G"), ("mark-again", "A")):
+            self.assertEqual(self.reader.ids[button]["aria-keyshortcuts"], key)
 
     def test_component_language(self):
         for word in ("jala", "catvara", "agra", "gama", "mud"):

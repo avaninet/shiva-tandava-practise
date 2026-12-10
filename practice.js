@@ -22,6 +22,224 @@
   let autoOpened = null;
   let displayedCard = null;
 
+  const progressDialog = get("progress-dialog");
+  const practiceGroups = new Map([["Pādas", []], ["Whole stanzas", []], ["Transitions", []]]);
+  const cardNames = new Map();
+  function registerCard(group, path, name) {
+    practiceGroups.get(group).push(path);
+    cardNames.set(path, name);
+  }
+  for (let n = 1; n <= finalStanza; n++) {
+    for (const l of letters) registerCard("Pādas", route("practise", n, l), "Pāda " + n + l);
+    registerCard("Whole stanzas", route("stanza", n), "Stanza " + n);
+    if (n < finalStanza) registerCard("Transitions", route("join", n), "Transition " + n + " → " + (n + 1));
+  }
+
+  // Each card has its own key so ratings in different tabs can coexist.
+  const ratingPrefix = storagePrefix + "rating:";
+  const visitRatings = new Map();
+  function ratingFor(path) {
+    if (visitRatings.has(path)) return visitRatings.get(path);
+    const rating = stored("rating:" + path);
+    return rating === "got" || rating === "again" ? rating : null;
+  }
+  function ratingPath() {
+    return current.mode === "recite" && !current.done ? route("stanza", current.n) : current.path;
+  }
+  function showRating() {
+    const path = ratingPath();
+    const value = ratingFor(path);
+    get("rating-label").textContent = cardNames.get(path) + " · How did it go?";
+    get("mark-got").setAttribute("aria-pressed", String(value === "got"));
+    get("mark-again").setAttribute("aria-pressed", String(value === "again"));
+    let status = value === "got" ? "Marked Got it." : value === "again" ? "Marked Again." : "";
+    if (visitRatings.has(path)) status += " Saved for this visit only.";
+    get("rating-status").textContent = status;
+  }
+  for (const [button, value] of [["mark-got", "got"], ["mark-again", "again"]]) {
+    get(button).addEventListener("click", () => {
+      const path = ratingPath();
+      if (!answerPanel.open || !cardNames.has(path)) return;
+      recordReview(value);
+      try {
+        localStorage.setItem(ratingPrefix + path, value);
+        visitRatings.delete(path);
+      } catch {
+        visitRatings.set(path, value);
+      }
+      showRating();
+    });
+  }
+
+  function againCards() {
+    return [...cardNames.keys()].filter(path => ratingFor(path) === "again");
+  }
+  function refreshProgress() {
+    const table = get("progress-counts");
+    table.replaceChildren();
+    let rated = 0;
+    for (const [group, paths] of practiceGroups) {
+      const row = document.createElement("tr");
+      const header = document.createElement("th");
+      header.scope = "row";
+      header.textContent = group;
+      row.append(header);
+      const ratings = paths.map(ratingFor);
+      rated += ratings.filter(Boolean).length;
+      for (const value of ["got", "again", null]) {
+        const cell = document.createElement("td");
+        cell.textContent = String(ratings.filter(rating => rating === value).length);
+        row.append(cell);
+      }
+      table.append(row);
+    }
+    const again = againCards();
+    const reviewButton = get("review-again");
+    const shuffleButton = get("shuffle-padas");
+    if (!again.length && document.activeElement === reviewButton) shuffleButton.focus();
+    reviewButton.hidden = reviewButton.disabled = !again.length;
+    reviewButton.textContent = again.length ? "Review Again (" + again.length + ")" : "Review Again";
+    shuffleButton.className = again.length ? "quiet" : "primary";
+    const clearButton = get("clear-ratings");
+    if (!rated) {
+      if (document.activeElement === clearButton || get("clear-ratings-confirm").contains(document.activeElement)) {
+        shuffleButton.focus();
+      }
+      clearPrompt(false);
+    }
+    clearButton.hidden = !rated;
+    get("progress-intro").textContent = !rated ?
+      "Reveal an answer and mark Got it or Again to start tracking your practice." :
+      again.length ? "Review the cards you marked Again, or try the pādas in a different order." :
+      "All your rated cards are marked Got it. Try a shuffled pass through the pādas.";
+
+    get("again-list").hidden = !again.length;
+    const list = get("again-cards");
+    list.replaceChildren();
+    for (const path of again) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = path;
+      link.textContent = cardNames.get(path);
+      link.addEventListener("click", event => {
+        if (!plainClick(event)) return;
+        event.preventDefault();
+        openPractice(path, null);
+      });
+      item.append(link);
+      list.append(item);
+    }
+    get("progress-storage").textContent = visitRatings.size ?
+      "Browser storage is unavailable for some ratings. Those ratings last for this visit." :
+      "Ratings are saved on this browser when storage is available.";
+  }
+
+  function clearPrompt(open) {
+    get("clear-ratings-confirm").hidden = !open;
+    get("clear-ratings").setAttribute("aria-expanded", String(open));
+  }
+  get("clear-ratings").addEventListener("click", () => {
+    clearPrompt(true);
+    get("clear-ratings-status").textContent = "";
+    get("keep-ratings").focus();
+  });
+  get("keep-ratings").addEventListener("click", () => {
+    clearPrompt(false);
+    get("clear-ratings").focus();
+  });
+  get("confirm-clear").addEventListener("click", () => {
+    if (get("clear-ratings-confirm").hidden) return;
+    let cleared = true;
+    for (const path of cardNames.keys()) {
+      try { localStorage.removeItem(ratingPrefix + path); }
+      catch { cleared = false; }
+    }
+    visitRatings.clear();
+    clearPrompt(false);
+    if (cardNames.has(ratingPath())) showRating();
+    setProgressHeading("");
+    refreshProgress();
+    get("clear-ratings-status").textContent = cleared ? "All ratings cleared." :
+      "This visit’s ratings were cleared. Some saved ratings may remain because browser storage could not be cleared.";
+    get(get("clear-ratings").hidden ? "shuffle-padas" : "clear-ratings").focus();
+  });
+
+  function setProgressHeading(recap) {
+    get("progress-title").textContent = recap ? "Review complete" : "Practice progress";
+    get("review-recap").textContent = recap;
+    get("review-recap").hidden = !recap;
+    get("progress-intro").hidden = Boolean(recap);
+  }
+  function openProgress(recap = "") {
+    clearPrompt(false);
+    get("clear-ratings-status").textContent = "";
+    setProgressHeading(recap);
+    refreshProgress();
+    showDialog(progressDialog);
+  }
+  get("progress-open").addEventListener("click", () => openProgress());
+  window.addEventListener("storage", event => {
+    if (event.key !== null && !event.key.startsWith(ratingPrefix)) return;
+    if (progressDialog.open) refreshProgress();
+    if (cardNames.has(ratingPath())) showRating();
+  });
+
+  function openPractice(path, review) {
+    if (progressDialog.open) closeDialog(progressDialog);
+    const state = review ? { review } : null;
+    if (location.hash === path) history.replaceState(state, "", path);
+    else history.pushState(state, "", path);
+    displayedCard = null;
+    navigate(true);
+  }
+  function startReview(kind, paths) {
+    if (!paths.length) return;
+    const knownAtStart = paths.filter(path => ratingFor(path) === "got");
+    openPractice(paths[0], { kind, paths, knownAtStart, results: {} });
+  }
+  get("review-again").addEventListener("click", () => startReview("again", againCards()));
+  get("shuffle-padas").addEventListener("click", () => {
+    const paths = [...practiceGroups.get("Pādas")];
+    for (let i = paths.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [paths[i], paths[j]] = [paths[j], paths[i]];
+    }
+    startReview("shuffle", paths);
+  });
+  function currentReview() {
+    const review = history.state?.review;
+    return review && ["again", "shuffle"].includes(review.kind) && Array.isArray(review.paths) &&
+      review.paths.length <= cardNames.size && review.paths.includes(current.path) &&
+      review.paths.every(path => cardNames.has(path)) ? review : null;
+  }
+  // Store each revealed card once in the review's history entry. A later rating
+  // updates that entry, so paging back and re-rating still counts one card.
+  function recordReview(mark = "seen") {
+    const review = currentReview();
+    if (!review || !answerPanel.open) return;
+    const results = review.results || {};
+    const previous = results[current.path];
+    if (previous === mark || (previous && mark === "seen")) return;
+    const knownAtStart = review.knownAtStart || review.paths.filter(path => ratingFor(path) === "got");
+    const updated = { ...review, knownAtStart, results: { ...results, [current.path]: mark } };
+    history.replaceState({ ...history.state, review: updated }, "", current.path);
+  }
+  get("finish-review").addEventListener("click", () => {
+    recordReview();
+    const review = currentReview();
+    if (!review) return;
+    const results = Object.entries(review.results || {});
+    const moved = results.filter(([path, mark]) => mark === "got" &&
+      !review.knownAtStart?.includes(path) && ratingFor(path) === "got").length;
+    const count = review.paths.length;
+    const recap = results.length + " of " + count + (count === 1 ? " card reviewed" : " cards reviewed") +
+      " · " + moved + " moved to Got it";
+    history.replaceState(null, "", current.path);
+    render(false);
+    get("progress-open").focus();
+    openProgress(recap);
+  });
+
   function applyTheme() { theme(get("theme").value); }
 
   function applyDisplay() {
@@ -52,10 +270,12 @@
   function studyLine(container, row) {
     const block = document.createElement("div");
     block.className = "transition-line";
+    const original = row.querySelector(".line-original").cloneNode(true);
+    original.querySelector(".sense").classList.add("card-meaning");
     const unpack = row.querySelector(".unpack").cloneNode(true);
+    unpack.removeAttribute("id");
     unpack.open = false;
-    unpack.querySelector(".sense").classList.add("card-meaning");
-    block.append(unpack);
+    block.append(original, unpack);
     const comparison = row.querySelector(".recording-note");
     if (container === get("cue") && current.mode === "practise" && comparison) {
       const note = comparison.cloneNode(true);
@@ -209,6 +429,7 @@
     }
     studyLine(answer, row);
     const panel = row.querySelector(".rhythm-help").cloneNode(true);
+    panel.removeAttribute("id");
     panel.open = openStrips.checked;
     prepareStrip(panel);
     answer.append(panel);
@@ -230,6 +451,7 @@
 
   function card(mode, n, l) {
     const cue = get("cue"), answer = get("answer-body");
+    get("card-position").hidden = mode === "stanza";
     const run = mode === "recite", done = Boolean(current.done);
     answerPanel.open = false;
     cue.replaceChildren();
@@ -265,8 +487,7 @@
         task = "Recite all 17 stanzas from memory. Keep going without tapping. Choose a number only if you want a hint or to check a stanza.";
         [...checkpoints.querySelectorAll("a")].forEach((a, i) => active(a, i + 1 === n));
       } else {
-        title = "Stanza " + n;
-        where = "Whole stanza · " + n + " of " + finalStanza;
+        title = "Stanza " + n + " of " + finalStanza;
         task = "Recite all four pādas in order, then check the whole stanza.";
       }
     } else if (mode === "join") {
@@ -289,14 +510,13 @@
         studyLine(cue, line(prev.n, prev.l));
       }
     }
+    showRating();
     setTargets(rows);
     for (const target of rows) answerLine(answer, target, rows.length > 1);
     if (rows.length === 4) paragraph(answer, stanzas[n - 1].querySelector(".interpretation p"));
     get("card-title").textContent = title;
     get("card-position").textContent = where;
     get("card-task").textContent = task;
-    get("practice-keys").textContent = (rows.length > 1 ? "1–" + rows.length + " to choose a pāda · " : "") +
-      "H for a hint · Space to reveal · Esc to hide · ← and → to move";
     updateAnswerControls();
     applyCardOptions();
   }
@@ -408,9 +628,18 @@
       const to = byPada ? address(j) : { n: j + 1, l: "d" };
       return route(mode, to.n, to.l);
     }
-    stepLink("previous", step(i - 1));
-    stepLink("next", step(i + 1));
+    const review = currentReview();
+    const reviewIndex = review ? review.paths.indexOf(current.path) : -1;
+    stepLink("previous", review ? review.paths[reviewIndex - 1] : step(i - 1));
+    stepLink("next", review ? review.paths[reviewIndex + 1] : step(i + 1));
+    const lastReviewCard = Boolean(review && reviewIndex === review.paths.length - 1);
+    get("next").hidden = lastReviewCard;
+    get("finish-review").hidden = !lastReviewCard;
+    get("session-label").hidden = !review;
+    if (review) get("session-label").textContent = (review.kind === "again" ? "Again" : "Shuffled pādas") +
+      " · " + (reviewIndex + 1) + " of " + review.paths.length;
     get("place").textContent = (byPada ? "Pāda " : mode === "join" ? "Transition " : "Stanza ") + (i + 1) + " of " + total;
+    get("place").hidden = Boolean(review);
     let display = reading ? stanzas[n - 1].querySelector("h2") : get("card-title");
     if (explicitPada) {
       const panel = target.querySelector(showRhythm ? ".rhythm-help" : ".unpack");
@@ -418,7 +647,7 @@
         panel.open = true;
         autoOpened = panel;
       }
-      display = showRhythm ? target.querySelector('[data-toggle="rhythm-help"]') : panel.querySelector("summary");
+      display = target.querySelector(showRhythm ? '[data-toggle="rhythm-help"]' : '[data-toggle="unpack"]');
     }
     if (reading) syncReaderTools();
     measureBars();
@@ -461,6 +690,10 @@
     answerPanel.querySelector("summary").textContent = label;
     mobileAnswer.textContent = label;
     mobileAnswer.setAttribute("aria-expanded", String(answerPanel.open));
+    const pick = targets.length > 1 ? "1–" + targets.length + " to choose a pāda · " : "";
+    get("practice-keys").textContent = answerPanel.open ?
+      "G for Got it · A for Again · Esc to hide · ← and → to move" :
+      pick + "H for a hint · Space to reveal · Esc to clear hints · ← and → to move";
   }
 
   mobileAnswer.addEventListener("click", () => { answerPanel.open = !answerPanel.open; });
@@ -468,6 +701,7 @@
     if (answerPanel.open && level) changeHint(0);
     updateAnswerControls();
     if (!answerPanel.open || !document.body.classList.contains("practising")) return;
+    recordReview();
     const answer = get("answer-body").getBoundingClientRect();
     const bottom = narrow.matches ? get("paging").getBoundingClientRect().top : innerHeight;
     const top = modebar.getBoundingClientRect().bottom;
@@ -475,8 +709,9 @@
     if (shift > 0) window.scrollBy(0, shift);
   });
   document.addEventListener("keydown", event => {
-    if (location.hash === "#guide" || about.open || displayDialog.open || shareDialog.open ||
-        event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || (event.shiftKey && event.key.toLowerCase() !== "h") ||
+    const key = event.key.toLowerCase();
+    if (location.hash === "#guide" || about.open || displayDialog.open || shareDialog.open || progressDialog.open ||
+        event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || (event.shiftKey && !["h", "g", "a"].includes(key)) ||
         event.isComposing || event.target.isContentEditable ||
         event.target.closest("input, textarea, select, dialog, footer, .index, .modebar, .mast")) return;
     if (current.done) return;
@@ -489,7 +724,12 @@
         if (inAnswer || get("hints").contains(event.target)) get("card-title").focus();
         return;
       }
-      if (!answerPanel.open && event.key.toLowerCase() === "h") {
+      if (answerPanel.open && (key === "g" || key === "a")) {
+        event.preventDefault();
+        if (!event.repeat) get(key === "g" ? "mark-got" : "mark-again").click();
+        return;
+      }
+      if (!answerPanel.open && key === "h") {
         event.preventDefault();
         if (!event.repeat && !hintButton.disabled) hintButton.click();
         return;
@@ -524,7 +764,9 @@
     } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       const link = get(event.key === "ArrowLeft" ? "previous" : "next");
       event.preventDefault();
-      if (!event.repeat && link.hasAttribute("href")) link.click();
+      if (event.repeat) return;
+      if (event.key === "ArrowRight" && !get("finish-review").hidden) get("finish-review").click();
+      else if (link.hasAttribute("href")) link.click();
     }
   });
   get("contents").open = !narrow.matches && readRoute(location.hash)?.mode !== "all";
@@ -558,7 +800,8 @@
     link.addEventListener("click", event => {
       if (!plainClick(event) || !link.hasAttribute("href") || get("practice").hidden || current.done) return;
       event.preventDefault();
-      history.replaceState(null, "", link.hash);
+      recordReview();
+      history.replaceState(currentReview() ? history.state : null, "", link.hash);
       navigate(true);
     });
   }
@@ -652,8 +895,6 @@
     if (get("reader").hidden) return;
     const full = current.mode === "all";
     const scope = full ? "Full hymn" : "Stanza " + current.n;
-    const label = get("reader-scope");
-    if (label.textContent !== scope) label.textContent = scope;
     for (const button of bulkControls) {
       const panels = scopedPanels(button);
       const expanded = panels.every(panel => panel.open);
@@ -688,6 +929,8 @@
   for (const panel of document.querySelectorAll("#reader .rhythm-help")) prepareStrip(panel);
   for (const control of document.querySelectorAll("[data-toggle]")) {
     const panel = control.closest(".line").querySelector("." + control.dataset.toggle);
+    panel.id = control.dataset.toggle + "-" + lineName(control.closest(".line"));
+    control.setAttribute("aria-controls", panel.id);
     const sync = () => {
       control.setAttribute("aria-expanded", String(panel.open));
       syncReaderTools();
@@ -697,10 +940,6 @@
       if (panel === autoOpened) autoOpened = null;
       panel.open = !panel.open;
       sync();
-      if (control.dataset.toggle === "unpack" && panel.open) {
-        panel.closest(".line").scrollIntoView({ block: "start" });
-        panel.querySelector("summary").focus({ preventScroll: true });
-      }
     });
   }
   document.addEventListener("click", e => {
@@ -710,6 +949,7 @@
 
   function navigate(focus) {
     const hash = location.hash.toLowerCase();
+    if (progressDialog.open) closeDialog(progressDialog);
     if (shareDialog.open) closeDialog(shareDialog);
     if (displayDialog.open) closeDialog(displayDialog);
     const message = get("route-message");
@@ -804,7 +1044,7 @@
   });
   get("reset-apply").addEventListener("click", () => {
     let cleared = true;
-    // Only remove this edition's settings. Keep unrelated storage and future ratings.
+    // Only remove this edition's settings. Ratings have their own keys.
     for (const key of ["place", "completed", ...Object.keys(choices), ...Object.keys(switches)]) {
       try { localStorage.removeItem(storagePrefix + key); }
       catch { cleared = false; }
@@ -834,7 +1074,7 @@
     else dialog.open = false;
   }
 
-  for (const dialog of [displayDialog, shareDialog]) {
+  for (const dialog of [displayDialog, shareDialog, progressDialog]) {
     dialog.addEventListener("click", event => {
       if (event.target === dialog || event.target.closest("form")) {
         event.preventDefault();
@@ -886,9 +1126,14 @@
     get("copy-status").textContent = copied ? "Link copied." : "Link selected. Use your device’s Copy command.";
   });
 
-  // Hash changes render once. A same-URL history traversal still clears old errors.
+  // Card paging can end on the same address that launched a review.
+  // A same-address Back/Forward step emits popstate without hashchange.
   window.addEventListener("popstate", event => {
     if (!event.state?.fallback) get("route-message").hidden = true;
+    if (location.hash === current.path && (!get("session-label").hidden || event.state?.review)) {
+      displayedCard = null;
+      navigate(true);
+    }
   });
   window.addEventListener("hashchange", () => navigate(true));
   document.body.classList.add("ready");

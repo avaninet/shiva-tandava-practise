@@ -32,11 +32,15 @@ const companion = (() => {
       hash.replace(/^#finish\//, "#stanza/").replace(/^#recite$/, "#recite/1"));
     if (!stanza && !full && !card) return null;
     const mode = full ? "all" : card?.[1] || "read";
-    const number = Number(stanza?.[1] || full?.[1] || card?.[2] || 1);
-    const n = Math.max(1, Math.min(number, mode === "join" ? finalStanza - 1 : finalStanza));
-    const requested = card?.[3] || "a";
-    const l = mode === "join" ? "d" :
-      (mode === "stanza" || mode === "recite" || !letters.includes(requested) ? "a" : requested);
+    const n = Number(stanza?.[1] || full?.[1] || card?.[2] || 1);
+    const last = mode === "join" ? finalStanza - 1 : finalStanza;
+    const requested = card?.[3];
+    if (n < 1 || n > last || (requested && !letters.includes(requested))) return null;
+    if (mode === "join" && requested && requested !== "d") return null;
+    // Older ending links include pāda d even though the new card covers the whole stanza.
+    const legacyEnding = hash.startsWith("#finish/") && requested === "d";
+    if ((mode === "stanza" || mode === "recite") && requested && !legacyEnding) return null;
+    const l = mode === "join" ? "d" : mode === "stanza" ? "a" : requested || "a";
     let path = route(mode, n, l);
     if (stanza) path = "#verse-" + n;
     if (full) path = full[1] ? "#all/" + n : "#all";
